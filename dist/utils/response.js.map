@@ -1,0 +1,1 @@
+{"version":3,"file":"response.js","sourceRoot":"","sources":["../../src/utils/response.ts"],"names":[],"mappings":"AAEA,MAAM,CAAC,MAAM,YAAY,GAAG,CACxB,GAAa,EACb,UAAkB,EAClB,IAAO,EACP,UAAkB,SAAS,EAC7B,EAAE;IACA,GAAG,CAAC,MAAM,CAAC,UAAU,CAAC,CAAC,IAAI,CAAC;QACxB,OAAO,EAAE,IAAI;QACb,OAAO;QACP,IAAI;KACP,CAAC,CAAC;AACP,CAAC,CAAC"}

@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String         @id @default(uuid())
+  name           String
+  email          String         @unique
+  profileImage   String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  hashedPassword String
+  files          File[]
+  meetings       Meeting[]
+  notes          Note[]
+  notifications  Notification[]
+  Task           Task[]
+  createdTeams   Team[]         @relation("CreatedTeams")
+  teams          TeamMember[]
+}
+
+model Team {
+  id           String         @id @default(uuid())
+  name         String         @unique
+  userId       String
+  createdAt    DateTime       @default(now())
+  description  String?
+  files        File[]
+  invites      Invite[]
+  meetings     Meeting[]
+  Notification Notification[]
+  Task         Task[]
+  createdBy    User           @relation("CreatedTeams", fields: [userId], references: [id], onDelete: Cascade)
+  members      TeamMember[]
+}
+
+model TeamMember {
+  id       String   @id @default(uuid())
+  userId   String
+  teamId   String
+  role     Role
+  joinedAt DateTime @default(now())
+  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, teamId])
+}
+
+model Invite {
+  id        String    @id @default(uuid())
+  token     String    @unique
+  teamId    String
+  createdAt DateTime  @default(now())
+  expiresAt DateTime?
+  used      Boolean   @default(false)
+  team      Team      @relation(fields: [teamId], references: [id])
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  meetingId String?
+  content   String
+  userId    String
+  createdAt DateTime @default(now())
+  meeting   Meeting? @relation(fields: [meetingId], references: [id])
+  createdBy User     @relation(fields: [userId], references: [id])
+}
+
+model File {
+  id         String   @id @default(uuid())
+  teamId     String
+  userId     String
+  fileUrl    String
+  fileName   String
+  fileType   String
+  uploadedAt DateTime @default(now())
+  team       Team     @relation(fields: [teamId], references: [id])
+  uploadedBy User     @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  content   String
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  meetingId String?
+  taskId    String?
+  teamId    String?
+  meeting   Meeting?         @relation(fields: [meetingId], references: [id])
+  task      Task?            @relation(fields: [taskId], references: [id])
+  Team      Team?            @relation(fields: [teamId], references: [id])
+  user      User             @relation(fields: [userId], references: [id])
+}
+
+model Meeting {
+  id            String         @id @default(uuid())
+  teamId        String
+  title         String
+  description   String?
+  scheduledAt   DateTime
+  userId        String
+  status        Status
+  team          Team           @relation(fields: [teamId], references: [id])
+  createdBy     User           @relation(fields: [userId], references: [id])
+  notes         Note[]
+  notifications Notification[]
+}
+
+model Task {
+  id            String         @id @default(uuid())
+  teamId        String
+  title         String
+  description   String?
+  dueDate       DateTime
+  userId        String
+  status        TaskStatus
+  notifications Notification[]
+  team          Team           @relation(fields: [teamId], references: [id])
+  assignedTo    User           @relation(fields: [userId], references: [id])
+}
+
+enum NotificationType {
+  MEETING_REMINDER
+  MEETING_UPDATE
+  TASK_DUE
+  TASK_ASSIGNED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+  OVERDUE
+}
+
+enum Status {
+  SCHEDULED
+  ONGOING
+  COMPLETED
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
