@@ -6,6 +6,7 @@ export interface UserDto {
     email: string;
     profileImage?: string | undefined;
     createdAt: Date;
+    role?: string;
 }
 
 export const toUserDto = (user: User): UserDto => {

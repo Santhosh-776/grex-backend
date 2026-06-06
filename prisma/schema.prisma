@@ -8,79 +8,131 @@ datasource db {
 }
 
 model User {
-  id             String         @id @default(uuid())
+  id             String   @id @default(uuid())
   name           String
-  email          String         @unique
+  email          String   @unique
   profileImage   String?
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
   hashedPassword String
-  files          File[]
-  meetings       Meeting[]
-  notes          Note[]
-  notifications  Notification[]
-  Task           Task[]
-  createdTeams   Team[]         @relation("CreatedTeams")
-  teams          TeamMember[]
+
+  teams         TeamMember[]
+  createdTeams  Team[]               @relation("CreatedTeams")
+  tasks         Task[]
+  notes         Note[]
+  notifications Notification[]
+  messages      Message[]
+  meetings      Meeting[]            @relation("CreatedBy")
+  attendances   MeetingParticipant[]
 }
 
 model Team {
-  id           String         @id @default(uuid())
-  name         String         @unique
-  userId       String
-  createdAt    DateTime       @default(now())
-  description  String?
-  files        File[]
-  invites      Invite[]
-  meetings     Meeting[]
-  Notification Notification[]
-  Task         Task[]
-  createdBy    User           @relation("CreatedTeams", fields: [userId], references: [id], onDelete: Cascade)
-  members      TeamMember[]
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  createdAt   DateTime @default(now())
+
+  createdBy     User           @relation("CreatedTeams", fields: [userId], references: [id], onDelete: Cascade)
+  members       TeamMember[]
+  tasks         Task[]
+  meetings      Meeting[]
+  channels      Channel[]
+  invites       Invite[]
+  notifications Notification[]
 }
 
 model TeamMember {
   id       String   @id @default(uuid())
   userId   String
   teamId   String
-  role     Role
+  role     Role     @default(MEMBER)
   joinedAt DateTime @default(now())
-  team     Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, teamId])
 }
 
-model Invite {
-  id        String    @id @default(uuid())
-  token     String    @unique
-  teamId    String
-  createdAt DateTime  @default(now())
-  expiresAt DateTime?
-  used      Boolean   @default(false)
-  team      Team      @relation(fields: [teamId], references: [id])
+model Channel {
+  id       String    @id @default(uuid())
+  name     String
+  teamId   String
+  team     Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([teamId, name])
+}
+
+model Message {
+  id           String   @id @default(uuid())
+  channelId    String
+  userId       String?
+  content      String
+  isAiResponse Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  sender  User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([channelId, createdAt]) // Performance optimization
+}
+
+// --- TASKS & MEETINGS MODULE ---
+model Task {
+  id          String     @id @default(uuid())
+  teamId      String
+  userId      String
+  title       String
+  description String?
+  dueDate     DateTime
+  status      TaskStatus @default(TODO)
+
+  team          Team           @relation(fields: [teamId], references: [id])
+  assignedTo    User           @relation(fields: [userId], references: [id])
+  notifications Notification[]
+
+  @@index([teamId, status])
+}
+
+model Meeting {
+  id          String   @id @default(uuid())
+  teamId      String
+  userId      String
+  title       String
+  description String?
+  scheduledAt DateTime
+  status      Status   @default(SCHEDULED)
+
+  team          Team                 @relation(fields: [teamId], references: [id])
+  createdBy     User                 @relation("CreatedBy", fields: [userId], references: [id])
+  participants  MeetingParticipant[]
+  notes         Note[]
+  notifications Notification[]
+}
+
+model MeetingParticipant {
+  id        String     @id @default(uuid())
+  meetingId String
+  userId    String
+  status    RsvpStatus @default(PENDING)
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([meetingId, userId])
 }
 
 model Note {
   id        String   @id @default(uuid())
   meetingId String?
-  content   String
   userId    String
+  content   String
   createdAt DateTime @default(now())
+
   meeting   Meeting? @relation(fields: [meetingId], references: [id])
   createdBy User     @relation(fields: [userId], references: [id])
-}
-
-model File {
-  id         String   @id @default(uuid())
-  teamId     String
-  userId     String
-  fileUrl    String
-  fileName   String
-  fileType   String
-  uploadedAt DateTime @default(now())
-  team       Team     @relation(fields: [teamId], references: [id])
-  uploadedBy User     @relation(fields: [userId], references: [id])
 }
 
 model Notification {
@@ -90,47 +142,22 @@ model Notification {
   content   String
   isRead    Boolean          @default(false)
   createdAt DateTime         @default(now())
-  meetingId String?
+
+  user      User     @relation(fields: [userId], references: [id])
+  task      Task?    @relation(fields: [taskId], references: [id])
   taskId    String?
+  team      Team?    @relation(fields: [teamId], references: [id])
   teamId    String?
-  meeting   Meeting?         @relation(fields: [meetingId], references: [id])
-  task      Task?            @relation(fields: [taskId], references: [id])
-  Team      Team?            @relation(fields: [teamId], references: [id])
-  user      User             @relation(fields: [userId], references: [id])
+  meeting   Meeting? @relation(fields: [meetingId], references: [id])
+  meetingId String?
 }
 
-model Meeting {
-  id            String         @id @default(uuid())
-  teamId        String
-  title         String
-  description   String?
-  scheduledAt   DateTime
-  userId        String
-  status        Status
-  team          Team           @relation(fields: [teamId], references: [id])
-  createdBy     User           @relation(fields: [userId], references: [id])
-  notes         Note[]
-  notifications Notification[]
-}
-
-model Task {
-  id            String         @id @default(uuid())
-  teamId        String
-  title         String
-  description   String?
-  dueDate       DateTime
-  userId        String
-  status        TaskStatus
-  notifications Notification[]
-  team          Team           @relation(fields: [teamId], references: [id])
-  assignedTo    User           @relation(fields: [userId], references: [id])
-}
-
-enum NotificationType {
-  MEETING_REMINDER
-  MEETING_UPDATE
-  TASK_DUE
-  TASK_ASSIGNED
+// --- ENUMS ---
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
 }
 
 enum TaskStatus {
@@ -146,9 +173,23 @@ enum Status {
   COMPLETED
 }
 
-enum Role {
-  OWNER
-  ADMIN
-  MEMBER
-  VIEWER
+enum RsvpStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  TENTATIVE
+}
+
+enum NotificationType {
+  MEETING_REMINDER
+  MEETING_UPDATE
+  TASK_DUE
+  TASK_ASSIGNED
+}
+
+model Invite {
+  id     String @id @default(uuid())
+  token  String @unique
+  teamId String
+  team   Team   @relation(fields: [teamId], references: [id])
 }

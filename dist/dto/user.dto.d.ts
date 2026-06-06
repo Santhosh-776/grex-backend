@@ -5,6 +5,7 @@ export interface UserDto {
     email: string;
     profileImage?: string | undefined;
     createdAt: Date;
+    role?: string;
 }
 export declare const toUserDto: (user: User) => UserDto;
 //# sourceMappingURL=user.dto.d.ts.map

@@ -3,6 +3,10 @@ export interface Team {
     description?: string;
     createdBy: string;
 }
+/**
+ * Create a new team
+ * Creator is automatically added as ADMIN member
+ */
 export declare const createTeamService: (teamData: Team) => Promise<{
     createdBy: {
         name: string;
@@ -31,6 +35,9 @@ export declare const createTeamService: (teamData: Team) => Promise<{
     description: string | null;
     userId: string;
 }>;
+/**
+ * Get all teams for a user
+ */
 export declare const getAllTeamsService: (userId: string) => Promise<({
     members: ({
         user: {
@@ -53,16 +60,48 @@ export declare const getAllTeamsService: (userId: string) => Promise<({
     description: string | null;
     userId: string;
 })[]>;
+/**
+ * Delete a team
+ * Only ADMIN or OWNER can delete
+ * Cannot delete if it's the last team with only one admin
+ */
 export declare const deleteTeamService: (teamId: string, requestingUserId: string) => Promise<{
     message: string;
 }>;
-export declare const generateInviteLinkService: (teamId: string, requestingUserId: string) => Promise<string>;
-export declare const acceptInviteLinkService: (token: string, userId: string) => Promise<{
-    message: string;
+/**
+ * Generate an invite link for a team
+ * Only ADMIN or OWNER can generate invites
+ * Prevents duplicate active invites for same team
+ */
+export declare const generateInviteLinkService: (teamId: string, requestingUserId: string) => Promise<{
+    inviteToken: string;
+    inviteUrl: string;
+    expiresAt: Date;
 }>;
+/**
+ * Accept an invite link and join a team
+ * Validates token exists, not expired, and not already used
+ */
+export declare const acceptInviteLinkService: (token: string, userId: string) => Promise<{
+    teamId: string;
+    userId: string;
+    role: import("../generated/prisma/enums.js").Role;
+    teamName: string;
+}>;
+/**
+ * Remove a member from a team
+ * Only ADMIN or OWNER can remove members
+ * Cannot remove self
+ * Cannot remove if they're the last owner
+ */
 export declare const removeMemberService: (teamId: string, memberId: string, requestingUserId: string) => Promise<{
     message: string;
 }>;
+/**
+ * Update a member's role
+ * Only ADMIN or OWNER can update roles
+ * Validates role is valid
+ */
 export declare const updateMemberRoleService: (teamId: string, memberId: string, role: string, requestingUserId: string) => Promise<{
     user: {
         name: string;
