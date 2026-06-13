@@ -19,13 +19,30 @@ export const createTeamSchema = z.object({
         .trim()
         .optional()
         .describe("Optional description of the team"),
-    createdBy: z
-        .string()
-        .uuid("Invalid user ID format")
-        .describe("User ID of the team creator"),
 });
 
 export type CreateTeamInput = z.infer<typeof createTeamSchema>;
+
+/**
+ * Team Update Validation
+ * - Name: optional, 1-100 chars
+ * - Description: optional, 0-500 chars
+ */
+export const updateTeamSchema = z.object({
+    name: z
+        .string()
+        .min(1, "Team name is required if provided")
+        .max(100, "Team name must be 100 characters or less")
+        .trim()
+        .optional(),
+    description: z
+        .string()
+        .max(500, "Description must be 500 characters or less")
+        .trim()
+        .optional(),
+});
+
+export type UpdateTeamInput = z.infer<typeof updateTeamSchema>;
 
 /**
  * Member Role Update Validation

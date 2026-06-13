@@ -30,7 +30,7 @@ import {
  */
 export const getNotifications = asyncHandler(
     async (req: Request, res: Response) => {
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -57,10 +57,8 @@ export const getNotifications = asyncHandler(
  */
 export const getNotification = asyncHandler(
     async (req: Request, res: Response) => {
-        const notificationId = Array.isArray(req.params.notificationId)
-            ? req.params.notificationId[0]
-            : req.params.notificationId;
-        const userId = req.user?.id;
+        const notificationId = req.params.notificationId as string;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -85,7 +83,7 @@ export const getNotification = asyncHandler(
  * Mark specific notifications as read
  */
 export const markAsRead = asyncHandler(async (req: Request, res: Response) => {
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
 
     if (!userId) {
         throw authErrors.unauthorized();
@@ -115,7 +113,7 @@ export const markAsRead = asyncHandler(async (req: Request, res: Response) => {
  */
 export const markAllAsRead = asyncHandler(
     async (req: Request, res: Response) => {
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -138,7 +136,7 @@ export const markAllAsRead = asyncHandler(
  */
 export const deleteNotifications = asyncHandler(
     async (req: Request, res: Response) => {
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -172,7 +170,7 @@ export const deleteNotifications = asyncHandler(
  */
 export const clearOldNotifications = asyncHandler(
     async (req: Request, res: Response) => {
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -206,7 +204,7 @@ export const clearOldNotifications = asyncHandler(
  */
 export const getUnreadCount = asyncHandler(
     async (req: Request, res: Response) => {
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();

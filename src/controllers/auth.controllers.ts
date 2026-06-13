@@ -34,15 +34,24 @@ export const loginUser = asyncHandler(async (req: Request, res: Response) => {
 
     const userDto = toUserDto(user);
 
-    const token = await createJwtTokenService(userDto, rememberMe);
+    const { accessToken, refreshToken, expiresAt } = await createJwtTokenService(userDto, rememberMe);
 
-    logger.info({ userDto, token }, "User logged in successfully");
+    logger.info({ userDto }, "User logged in successfully");
 
-    res.cookie("auth-token", token, {
+    const cookieOptions = {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: rememberMe ? 7 * 24 * 60 * 60 * 1000 : 60 * 60 * 1000,
+        sameSite: "lax" as const,
+    };
+
+    res.cookie("auth-token", accessToken, {
+        ...cookieOptions,
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+
+    res.cookie("refresh-token", refreshToken, {
+        ...cookieOptions,
+        expires: expiresAt,
     });
 
     sendResponse<{ user: UserDto }>(
@@ -55,7 +64,7 @@ export const loginUser = asyncHandler(async (req: Request, res: Response) => {
 
 export const getUserDetails = asyncHandler(
     async (req: Request, res: Response) => {
-        const user = req.user;
+        const user = req.authUser;
 
         if (!user) {
             throw new AppError("User Not Found", 404);
@@ -63,8 +72,8 @@ export const getUserDetails = asyncHandler(
 
         logger.info(user, "User Details");
 
-        // Convert the raw user object to a UserDto to match the generic type and remove sensitive fields
-        const userDto = toUserDto(user as any);
+        // user is already a UserDto from the JWT middleware
+        const userDto = user;
 
         sendResponse<{ user: UserDto }>(
             res,
@@ -76,8 +85,46 @@ export const getUserDetails = asyncHandler(
 );
 
 export const logoutUser = asyncHandler(async (req: Request, res: Response) => {
+    const refreshToken = req.cookies["refresh-token"];
+    
+    if (refreshToken) {
+        // Find and delete the refresh token from the database
+        const { prisma } = await import("../utils/prisma.js");
+        try {
+            await prisma.refreshToken.delete({ where: { token: refreshToken } });
+        } catch (error) {
+            logger.warn({ error }, "Refresh token not found during logout");
+        }
+    }
+
     res.clearCookie("auth-token");
+    res.clearCookie("refresh-token");
     sendResponse(res, 200, null, "Logged out successfully");
+});
+
+export const refreshToken = asyncHandler(async (req: Request, res: Response) => {
+    const token = req.cookies["refresh-token"];
+
+    if (!token) {
+        throw new AppError("No refresh token provided", 401);
+    }
+
+    const { refreshAccessTokenService } = await import("../services/auth.services.js");
+    const { accessToken, userDto } = await refreshAccessTokenService(token);
+
+    res.cookie("auth-token", accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+
+    sendResponse<{ user: UserDto }>(
+        res,
+        200,
+        { user: userDto },
+        "Token Refreshed Successfully",
+    );
 });
 
 export const oauthCallback = asyncHandler(async (req: Request, res: Response) => {
@@ -87,19 +134,27 @@ export const oauthCallback = asyncHandler(async (req: Request, res: Response) =>
         return res.redirect("http://localhost:3000/login?error=oauth_failed");
     }
 
-    const userDto = toUserDto(user as any); // Type cast safely since it's Prisma user
+    const userDto = toUserDto(user);
 
     // Create a token for the user. We'll default to rememberMe = true for OAuth.
-    const token = await createJwtTokenService(userDto, true);
+    const { accessToken, refreshToken: newRefreshToken, expiresAt } = await createJwtTokenService(userDto, true);
 
     logger.info({ userDto }, "User logged in via OAuth successfully");
 
-    // Set cookie
-    res.cookie("auth-token", token, {
+    const cookieOptions = {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+        sameSite: "lax" as const,
+    };
+
+    res.cookie("auth-token", accessToken, {
+        ...cookieOptions,
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+
+    res.cookie("refresh-token", newRefreshToken, {
+        ...cookieOptions,
+        expires: expiresAt,
     });
 
     // Redirect back to frontend dashboard
@@ -108,7 +163,7 @@ export const oauthCallback = asyncHandler(async (req: Request, res: Response) =>
 
 export const forgotPassword = asyncHandler(async (req: Request, res: Response) => {
     const { email } = req.body;
-    
+
     const { generateResetCodeService } = await import("../services/auth.services.js");
     const code = await generateResetCodeService(email);
 
@@ -136,7 +191,7 @@ export const resetPassword = asyncHandler(async (req: Request, res: Response) =>
     const { email, code, newPassword } = req.body;
 
     const { verifyResetCodeService, resetPasswordService } = await import("../services/auth.services.js");
-    
+
     // Re-verify the code before resetting
     await verifyResetCodeService(email, code);
     await resetPasswordService(email, newPassword);

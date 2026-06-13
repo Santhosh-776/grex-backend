@@ -15,7 +15,7 @@ export const autheticate = asyncHandler(
 
         const decodedToken = JwtUtil.verifyToken(token);
 
-        req.user = decodedToken as UserDto;
+        req.authUser = decodedToken as UserDto;
 
         next();
     },

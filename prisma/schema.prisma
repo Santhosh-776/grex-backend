@@ -24,6 +24,19 @@ model User {
   messages      Message[]
   meetings      Meeting[]            @relation("CreatedBy")
   attendances   MeetingParticipant[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Team {
@@ -81,13 +94,14 @@ model Message {
 
 // --- TASKS & MEETINGS MODULE ---
 model Task {
-  id          String     @id @default(uuid())
+  id          String       @id @default(uuid())
   teamId      String
   userId      String
   title       String
   description String?
   dueDate     DateTime
-  status      TaskStatus @default(TODO)
+  status      TaskStatus   @default(TODO)
+  priority    TaskPriority @default(MEDIUM)
 
   team          Team           @relation(fields: [teamId], references: [id])
   assignedTo    User           @relation(fields: [userId], references: [id])
@@ -167,6 +181,12 @@ enum TaskStatus {
   OVERDUE
 }
 
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
 enum Status {
   SCHEDULED
   ONGOING
@@ -188,10 +208,13 @@ enum NotificationType {
 }
 
 model Invite {
-  id     String @id @default(uuid())
-  token  String @unique
-  teamId String
-  team   Team   @relation(fields: [teamId], references: [id])
+  id        String   @id @default(uuid())
+  token     String   @unique
+  teamId    String
+  used      Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  team      Team     @relation(fields: [teamId], references: [id])
 }
 
 model PasswordResetToken {

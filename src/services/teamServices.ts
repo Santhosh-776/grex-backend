@@ -121,6 +121,93 @@ export const getAllTeamsService = async (userId: string) => {
 };
 
 /**
+ * Get details for a specific team
+ */
+export const getTeamDetailsService = async (teamId: string, userId: string) => {
+    if (!teamId || !userId) {
+        throw validationErrors.missing_field("teamId or userId");
+    }
+
+    logger.info({ teamId, userId }, "Fetching team details");
+
+    const team = await prisma.team.findFirst({
+        where: {
+            id: teamId,
+            members: {
+                some: { userId },
+            },
+        },
+        include: {
+            members: {
+                include: {
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true,
+                            profileImage: true,
+                        },
+                    },
+                },
+            },
+            createdBy: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    profileImage: true,
+                },
+            },
+        },
+    });
+
+    if (!team) {
+        throw resourceErrors.not_found("Team", teamId);
+    }
+
+    return team;
+};
+
+/**
+ * Update a team's details
+ * Only ADMIN or OWNER can update
+ */
+export const updateTeamService = async (
+    teamId: string,
+    updateData: { name?: string; description?: string },
+    requestingUserId: string,
+) => {
+    if (!teamId || !requestingUserId) {
+        throw validationErrors.missing_field("teamId or requestingUserId");
+    }
+
+    // Validate requester has permission
+    const membership = await prisma.teamMember.findUnique({
+        where: { userId_teamId: { userId: requestingUserId, teamId } },
+    });
+
+    if (!membership) {
+        throw resourceErrors.not_found("Team", teamId);
+    }
+
+    if (membership.role !== "ADMIN" && membership.role !== "OWNER") {
+        throw permissionErrors.insufficient_permissions("update this team");
+    }
+
+    logger.info({ teamId, userId: requestingUserId }, "Updating team");
+
+    const updatedTeam = await prisma.team.update({
+        where: { id: teamId },
+        data: {
+            ...(updateData.name && { name: updateData.name }),
+            ...(updateData.description !== undefined && { description: updateData.description }),
+        },
+    });
+
+    logger.info({ teamId }, "Team updated successfully");
+    return updatedTeam;
+};
+/**
  * Delete a team
  * Only ADMIN or OWNER can delete
  * Cannot delete if it's the last team with only one admin
@@ -207,11 +294,16 @@ export const generateInviteLinkService = async (
         },
     });
 
-    // Business rule: Limit active invites per team
+    // If an active invite already exists, return it instead of creating a duplicate
     if (activeInvite) {
-        throw resourceErrors.conflict(
-            "An active invite link already exists. Use or expire the existing one.",
-        );
+        const frontendUrl = process.env.FRONTEND_URL || "http://localhost:3000";
+        const inviteUrl = `${frontendUrl}/teams/invite/${activeInvite.token}`;
+        logger.info({ teamId, token: activeInvite.token }, "Returning existing active invite");
+        return {
+            inviteToken: activeInvite.token,
+            inviteUrl,
+            expiresAt: activeInvite.expiresAt,
+        };
     }
 
     logger.info({ teamId, userId: requestingUserId }, "Generating invite link");
@@ -237,6 +329,42 @@ export const generateInviteLinkService = async (
         inviteUrl,
         expiresAt,
     };
+};
+
+/**
+ * Get details of an invite link
+ */
+export const getInviteDetailsService = async (token: string) => {
+    if (!token) {
+        throw validationErrors.missing_field("token");
+    }
+
+    const invite = await prisma.invite.findUnique({
+        where: { token },
+        include: {
+            team: {
+                select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                }
+            }
+        }
+    });
+
+    if (!invite) {
+        throw new AppError("Invalid or expired invite link", 404);
+    }
+
+    if (invite.used) {
+        throw new AppError("This invite link has already been used", 400);
+    }
+
+    if (invite.expiresAt < new Date()) {
+        throw new AppError("This invite link has expired", 400);
+    }
+
+    return invite;
 };
 
 /**

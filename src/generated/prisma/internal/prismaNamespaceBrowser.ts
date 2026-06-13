@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  RefreshToken: 'RefreshToken',
   Team: 'Team',
   TeamMember: 'TeamMember',
   Channel: 'Channel',
@@ -92,6 +93,17 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
 export const TeamScalarFieldEnum = {
@@ -144,7 +156,8 @@ export const TaskScalarFieldEnum = {
   title: 'title',
   description: 'description',
   dueDate: 'dueDate',
-  status: 'status'
+  status: 'status',
+  priority: 'priority'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
@@ -202,7 +215,10 @@ export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[k
 export const InviteScalarFieldEnum = {
   id: 'id',
   token: 'token',
-  teamId: 'teamId'
+  teamId: 'teamId',
+  used: 'used',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
 } as const
 
 export type InviteScalarFieldEnum = (typeof InviteScalarFieldEnum)[keyof typeof InviteScalarFieldEnum]

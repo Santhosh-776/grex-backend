@@ -30,7 +30,7 @@ export const createMeeting = asyncHandler(
         const teamId = Array.isArray(req.params.teamId)
             ? req.params.teamId[0]
             : req.params.teamId;
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -61,7 +61,7 @@ export const getMeetings = asyncHandler(async (req: Request, res: Response) => {
     const teamId = Array.isArray(req.params.teamId)
         ? req.params.teamId[0]
         : req.params.teamId;
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
 
     if (!userId) {
         throw authErrors.unauthorized();
@@ -88,7 +88,7 @@ export const getMeeting = asyncHandler(async (req: Request, res: Response) => {
     const meetingId = Array.isArray(req.params.meetingId)
         ? req.params.meetingId[0]
         : req.params.meetingId;
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
 
     if (!userId) {
         throw authErrors.unauthorized();
@@ -108,7 +108,7 @@ export const updateMeeting = asyncHandler(
         const meetingId = Array.isArray(req.params.meetingId)
             ? req.params.meetingId[0]
             : req.params.meetingId;
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -141,7 +141,7 @@ export const deleteMeeting = asyncHandler(
         const meetingId = Array.isArray(req.params.meetingId)
             ? req.params.meetingId[0]
             : req.params.meetingId;
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();

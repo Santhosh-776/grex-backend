@@ -10,7 +10,7 @@ import type { Role } from "../generated/prisma/client.js";
 export const authorize = (requiredRole: Role) => {
     return asyncHandler(
         async (_req: Request, _res: Response, next: NextFunction) => {
-            const user = _req.user;
+            const user = _req.authUser;
 
             if (!user) {
                 throw new AppError("Unauthorized: User not found", 401);
@@ -35,7 +35,7 @@ export const authorize = (requiredRole: Role) => {
 export const authorizeMultiple = (allowedRoles: Role[]) => {
     return asyncHandler(
         async (_req: Request, _res: Response, next: NextFunction) => {
-            const user = _req.user;
+            const user = _req.authUser;
 
             if (!user) {
                 throw new AppError("Unauthorized: User not found", 401);
@@ -55,11 +55,11 @@ export const authorizeMultiple = (allowedRoles: Role[]) => {
 
 /**
  * Requires user to be authenticated
- * Middleware that ensures req.user is populated
+ * Middleware that ensures req.authUser is populated
  */
 export const requireAuth = asyncHandler(
     async (req: Request, _res: Response, next: NextFunction) => {
-        if (!req.user?.id) {
+        if (!req.authUser?.id) {
             throw new AppError("Unauthorized: Authentication required", 401);
         }
 
@@ -74,7 +74,7 @@ export const requireAuth = asyncHandler(
 export const requireTeamAccess = () => {
     return asyncHandler(
         async (req: Request, _res: Response, next: NextFunction) => {
-            const user = req.user;
+            const user = req.authUser;
             const teamId = req.params.teamId as string | undefined;
 
             if (!user?.id) {

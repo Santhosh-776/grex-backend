@@ -2,9 +2,12 @@ import { Router } from "express";
 
 import {
     getTeams,
+    getTeamDetails,
     createTeam,
+    updateTeam,
     deleteTeam,
     generateInviteLink,
+    getInviteDetails,
     acceptInviteLink,
     removeMember,
     updateMemberRole,
@@ -20,6 +23,7 @@ import { autheticate } from "../../middlewares/auth.middleware.js";
 import { validateRequest } from "../../middlewares/validation.middleware.js";
 import {
     createTeamSchema,
+    updateTeamSchema,
     updateRoleSchema,
     acceptInviteSchema,
 } from "../../validators/team.validator.js";
@@ -35,11 +39,14 @@ teamRouter.use(autheticate);
 
 // Team CRUD
 teamRouter.get("/", getTeams);
+teamRouter.get("/:teamId", getTeamDetails);
 teamRouter.post("/", validateRequest(createTeamSchema), createTeam);
+teamRouter.patch("/:teamId", validateRequest(updateTeamSchema), updateTeam);
 teamRouter.delete("/:teamId", deleteTeam);
 
 // Invite
 teamRouter.post("/:teamId/invite", generateInviteLink);
+teamRouter.get("/invite/:token", getInviteDetails);
 teamRouter.post(
     "/invite/accept",
     validateRequest(acceptInviteSchema),

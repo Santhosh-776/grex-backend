@@ -55,9 +55,52 @@ export const createJwtTokenService = async (
     user: UserDto,
     rememberMe?: boolean,
 ) => {
-    return JwtUtil.generateToken({ ...user, rememberMe });
+    const accessToken = JwtUtil.generateToken({ ...user, rememberMe });
+    const refreshToken = JwtUtil.generateRefreshToken();
+
+    const expiresInDays = rememberMe ? 30 : 1;
+    const expiresAt = new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000);
+
+    // Save refresh token to database
+    await prisma.refreshToken.create({
+        data: {
+            token: refreshToken,
+            userId: user.id,
+            expiresAt,
+        },
+    });
+
+    return { accessToken, refreshToken, expiresAt };
 };
 
+export const refreshAccessTokenService = async (refreshToken: string) => {
+    if (!refreshToken) {
+        throw new AppError("Refresh token not found", 401);
+    }
+
+    // Find the token in the database
+    const tokenRecord = await prisma.refreshToken.findUnique({
+        where: { token: refreshToken },
+        include: { user: true },
+    });
+
+    if (!tokenRecord) {
+        throw new AppError("Invalid refresh token", 401);
+    }
+
+    if (tokenRecord.expiresAt < new Date()) {
+        // Token expired, delete it
+        await prisma.refreshToken.delete({ where: { id: tokenRecord.id } });
+        throw new AppError("Refresh token expired", 401);
+    }
+
+    // Generate new access token
+    const { toUserDto } = await import("../dto/user.dto.js");
+    const userDto = toUserDto(tokenRecord.user);
+    const accessToken = JwtUtil.generateToken(userDto);
+
+    return { accessToken, userDto };
+};
 export const generateResetCodeService = async (email: string) => {
     // Check if user exists
     const user = await prisma.user.findUnique({ where: { email } });

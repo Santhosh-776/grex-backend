@@ -3,8 +3,11 @@ import type { Request, Response } from "express";
 import {
     createTeamService,
     getAllTeamsService,
+    getTeamDetailsService,
+    updateTeamService,
     deleteTeamService,
     generateInviteLinkService,
+    getInviteDetailsService,
     acceptInviteLinkService,
     removeMemberService,
     updateMemberRoleService,
@@ -14,11 +17,10 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendResponse } from "../utils/response.js";
 import { authErrors } from "../utils/ERROR_HANDLING_GUIDE.js";
 
-/**
- * Get all teams for current user
- */
+
+
 export const getTeams = asyncHandler(async (req: Request, res: Response) => {
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
 
     if (!userId) {
         throw authErrors.unauthorized();
@@ -31,12 +33,30 @@ export const getTeams = asyncHandler(async (req: Request, res: Response) => {
     sendResponse(res, 200, teams, "Teams fetched successfully");
 });
 
-/**
- * Create a new team
- */
+
+
+
+export const getTeamDetails = asyncHandler(async (req: Request, res: Response) => {
+    const userId = req.authUser?.id;
+    const teamId = req.params.teamId as string;
+
+    if (!userId) {
+        throw authErrors.unauthorized();
+    }
+
+    logger.info({ userId, teamId }, "Fetching team details");
+
+    const team = await getTeamDetailsService(teamId, userId);
+
+    sendResponse(res, 200, team, "Team details fetched successfully");
+});
+
+
+
+
 export const createTeam = asyncHandler(async (req: Request, res: Response) => {
     const { name, description } = req.body;
-    const createdBy = req.user?.id;
+    const createdBy = req.authUser?.id;
 
     if (!createdBy) {
         throw authErrors.unauthorized();
@@ -49,12 +69,32 @@ export const createTeam = asyncHandler(async (req: Request, res: Response) => {
     sendResponse(res, 201, team, "Team created successfully");
 });
 
-/**
- * Delete a team
- */
+
+
+export const updateTeam = asyncHandler(async (req: Request, res: Response) => {
+    const teamId = req.params.teamId as string;
+    const { name, description } = req.body;
+    const requestingUserId = req.authUser?.id;
+
+    if (!requestingUserId) {
+        throw authErrors.unauthorized();
+    }
+
+    logger.info({ teamId, requestingUserId }, "Updating team");
+
+    const updatedTeam = await updateTeamService(
+        teamId,
+        { name, description },
+        requestingUserId,
+    );
+
+    sendResponse(res, 200, updatedTeam, "Team updated successfully");
+});
+
+
 export const deleteTeam = asyncHandler(async (req: Request, res: Response) => {
     const teamId = req.params.teamId as string;
-    const requestingUserId = req.user?.id;
+    const requestingUserId = req.authUser?.id;
 
     if (!requestingUserId) {
         throw authErrors.unauthorized();
@@ -67,13 +107,11 @@ export const deleteTeam = asyncHandler(async (req: Request, res: Response) => {
     sendResponse(res, 200, result, "Team deleted successfully");
 });
 
-/**
- * Generate an invite link for a team
- */
+
 export const generateInviteLink = asyncHandler(
     async (req: Request, res: Response) => {
         const teamId = req.params.teamId as string;
-        const requestingUserId = req.user?.id;
+        const requestingUserId = req.authUser?.id;
 
         if (!requestingUserId) {
             throw authErrors.unauthorized();
@@ -95,13 +133,33 @@ export const generateInviteLink = asyncHandler(
     },
 );
 
-/**
- * Accept an invite link and join a team
- */
+
+
+
+export const getInviteDetails = asyncHandler(
+    async (req: Request, res: Response) => {
+        const token = req.params.token as string;
+
+        logger.info({ token }, "Fetching invite details");
+
+        const inviteData = await getInviteDetailsService(token);
+
+        sendResponse(
+            res,
+            200,
+            inviteData,
+            "Invite details fetched successfully",
+        );
+    },
+);
+
+
+
+
 export const acceptInviteLink = asyncHandler(
     async (req: Request, res: Response) => {
         const { token } = req.body;
-        const userId = req.user?.id;
+        const userId = req.authUser?.id;
 
         if (!userId) {
             throw authErrors.unauthorized();
@@ -115,14 +173,13 @@ export const acceptInviteLink = asyncHandler(
     },
 );
 
-/**
- * Remove a member from a team
- */
+
+
 export const removeMember = asyncHandler(
     async (req: Request, res: Response) => {
         const teamId = req.params.teamId as string;
         const memberId = req.params.memberId as string;
-        const requestingUserId = req.user?.id;
+        const requestingUserId = req.authUser?.id;
 
         if (!requestingUserId) {
             throw authErrors.unauthorized();
@@ -140,15 +197,15 @@ export const removeMember = asyncHandler(
     },
 );
 
-/**
- * Update a member's role
- */
+
+
+
 export const updateMemberRole = asyncHandler(
     async (req: Request, res: Response) => {
         const teamId = req.params.teamId as string;
         const memberId = req.params.memberId as string;
         const { role } = req.body;
-        const requestingUserId = req.user?.id;
+        const requestingUserId = req.authUser?.id;
 
         if (!requestingUserId) {
             throw authErrors.unauthorized();

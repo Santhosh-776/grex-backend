@@ -9,6 +9,7 @@ import {
     forgotPassword,
     verifyResetCode,
     resetPassword,
+    refreshToken,
 } from "../../controllers/auth.controllers.js";
 import { validateRequest } from "../../middlewares/validation.middleware.js";
 import { loginSchema, signupSchema } from "../../validators/auth.validators.js";
@@ -29,6 +30,7 @@ authRouter.post("/reset-password", authRateLimit, resetPassword);
 authRouter.get("/me", autheticate, getUserDetails);
 
 authRouter.post("/logout", logoutUser);
+authRouter.post("/refresh", refreshToken);
 
 // OAuth Routes
 authRouter.get(

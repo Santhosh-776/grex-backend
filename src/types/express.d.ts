@@ -1,12 +1,14 @@
 import { JwtPayload } from "jsonwebtoken";
-import type { UserDto } from "../dto/user.dto.ts";
+import type { User as PrismaUser } from "../generated/prisma/client.js";
+import type { UserDto } from "../dto/user.dto.js";
 
 declare global {
     namespace Express {
+        interface User extends PrismaUser { }
         interface Request {
-            user?: UserDto;
+            authUser?: UserDto;
         }
     }
 }
 
-export {};
+export { };
