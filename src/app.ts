@@ -9,6 +9,7 @@ import { reqLogger } from "./middlewares/logger.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import v1Router from "./api/v1/index.js";
 import { config } from "./config/env.config.js";
+import passport from "./config/passport.js";
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use(passport.initialize());
 
 // ============================================================================
 // 2. RATE LIMITING MIDDLEWARE

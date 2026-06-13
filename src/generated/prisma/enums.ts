@@ -9,14 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
-export const NotificationType = {
-  MEETING_REMINDER: 'MEETING_REMINDER',
-  MEETING_UPDATE: 'MEETING_UPDATE',
-  TASK_DUE: 'TASK_DUE',
-  TASK_ASSIGNED: 'TASK_ASSIGNED'
+export const Role = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER',
+  VIEWER: 'VIEWER'
 } as const
 
-export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+export type Role = (typeof Role)[keyof typeof Role]
 
 
 export const TaskStatus = {
@@ -38,11 +38,21 @@ export const Status = {
 export type Status = (typeof Status)[keyof typeof Status]
 
 
-export const Role = {
-  OWNER: 'OWNER',
-  ADMIN: 'ADMIN',
-  MEMBER: 'MEMBER',
-  VIEWER: 'VIEWER'
+export const RsvpStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  TENTATIVE: 'TENTATIVE'
 } as const
 
-export type Role = (typeof Role)[keyof typeof Role]
+export type RsvpStatus = (typeof RsvpStatus)[keyof typeof RsvpStatus]
+
+
+export const NotificationType = {
+  MEETING_REMINDER: 'MEETING_REMINDER',
+  MEETING_UPDATE: 'MEETING_UPDATE',
+  TASK_DUE: 'TASK_DUE',
+  TASK_ASSIGNED: 'TASK_ASSIGNED'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

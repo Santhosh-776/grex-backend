@@ -14,7 +14,7 @@ model User {
   profileImage   String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
-  hashedPassword String
+  hashedPassword String?
 
   teams         TeamMember[]
   createdTeams  Team[]               @relation("CreatedTeams")
@@ -192,4 +192,14 @@ model Invite {
   token  String @unique
   teamId String
   team   Team   @relation(fields: [teamId], references: [id])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email, code])
 }

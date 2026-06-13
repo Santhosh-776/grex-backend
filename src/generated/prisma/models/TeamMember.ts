@@ -234,7 +234,7 @@ export type TeamMemberScalarWhereWithAggregatesInput = {
 
 export type TeamMemberCreateInput = {
   id?: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
   team: Prisma.TeamCreateNestedOneWithoutMembersInput
   user: Prisma.UserCreateNestedOneWithoutTeamsInput
@@ -244,7 +244,7 @@ export type TeamMemberUncheckedCreateInput = {
   id?: string
   userId: string
   teamId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 
@@ -268,7 +268,7 @@ export type TeamMemberCreateManyInput = {
   id?: string
   userId: string
   teamId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 
@@ -415,7 +415,7 @@ export type EnumRoleFieldUpdateOperationsInput = {
 
 export type TeamMemberCreateWithoutUserInput = {
   id?: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
   team: Prisma.TeamCreateNestedOneWithoutMembersInput
 }
@@ -423,7 +423,7 @@ export type TeamMemberCreateWithoutUserInput = {
 export type TeamMemberUncheckedCreateWithoutUserInput = {
   id?: string
   teamId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 
@@ -466,7 +466,7 @@ export type TeamMemberScalarWhereInput = {
 
 export type TeamMemberCreateWithoutTeamInput = {
   id?: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTeamsInput
 }
@@ -474,7 +474,7 @@ export type TeamMemberCreateWithoutTeamInput = {
 export type TeamMemberUncheckedCreateWithoutTeamInput = {
   id?: string
   userId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 
@@ -507,7 +507,7 @@ export type TeamMemberUpdateManyWithWhereWithoutTeamInput = {
 export type TeamMemberCreateManyUserInput = {
   id?: string
   teamId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 
@@ -535,7 +535,7 @@ export type TeamMemberUncheckedUpdateManyWithoutUserInput = {
 export type TeamMemberCreateManyTeamInput = {
   id?: string
   userId: string
-  role: $Enums.Role
+  role?: $Enums.Role
   joinedAt?: Date | string
 }
 

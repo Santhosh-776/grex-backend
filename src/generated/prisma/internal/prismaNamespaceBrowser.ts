@@ -54,12 +54,15 @@ export const ModelName = {
   User: 'User',
   Team: 'Team',
   TeamMember: 'TeamMember',
-  Invite: 'Invite',
-  Note: 'Note',
-  File: 'File',
-  Notification: 'Notification',
+  Channel: 'Channel',
+  Message: 'Message',
+  Task: 'Task',
   Meeting: 'Meeting',
-  Task: 'Task'
+  MeetingParticipant: 'MeetingParticipant',
+  Note: 'Note',
+  Notification: 'Notification',
+  Invite: 'Invite',
+  PasswordResetToken: 'PasswordResetToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -94,9 +97,9 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 export const TeamScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
   userId: 'userId',
-  createdAt: 'createdAt',
-  description: 'description'
+  createdAt: 'createdAt'
 } as const
 
 export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum]
@@ -113,40 +116,72 @@ export const TeamMemberScalarFieldEnum = {
 export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum]
 
 
-export const InviteScalarFieldEnum = {
+export const ChannelScalarFieldEnum = {
   id: 'id',
-  token: 'token',
-  teamId: 'teamId',
-  createdAt: 'createdAt',
-  expiresAt: 'expiresAt',
-  used: 'used'
+  name: 'name',
+  teamId: 'teamId'
 } as const
 
-export type InviteScalarFieldEnum = (typeof InviteScalarFieldEnum)[keyof typeof InviteScalarFieldEnum]
+export type ChannelScalarFieldEnum = (typeof ChannelScalarFieldEnum)[keyof typeof ChannelScalarFieldEnum]
+
+
+export const MessageScalarFieldEnum = {
+  id: 'id',
+  channelId: 'channelId',
+  userId: 'userId',
+  content: 'content',
+  isAiResponse: 'isAiResponse',
+  createdAt: 'createdAt'
+} as const
+
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  dueDate: 'dueDate',
+  status: 'status'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const MeetingScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  scheduledAt: 'scheduledAt',
+  status: 'status'
+} as const
+
+export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum]
+
+
+export const MeetingParticipantScalarFieldEnum = {
+  id: 'id',
+  meetingId: 'meetingId',
+  userId: 'userId',
+  status: 'status'
+} as const
+
+export type MeetingParticipantScalarFieldEnum = (typeof MeetingParticipantScalarFieldEnum)[keyof typeof MeetingParticipantScalarFieldEnum]
 
 
 export const NoteScalarFieldEnum = {
   id: 'id',
   meetingId: 'meetingId',
-  content: 'content',
   userId: 'userId',
+  content: 'content',
   createdAt: 'createdAt'
 } as const
 
 export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof NoteScalarFieldEnum]
-
-
-export const FileScalarFieldEnum = {
-  id: 'id',
-  teamId: 'teamId',
-  userId: 'userId',
-  fileUrl: 'fileUrl',
-  fileName: 'fileName',
-  fileType: 'fileType',
-  uploadedAt: 'uploadedAt'
-} as const
-
-export type FileScalarFieldEnum = (typeof FileScalarFieldEnum)[keyof typeof FileScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {
@@ -156,38 +191,32 @@ export const NotificationScalarFieldEnum = {
   content: 'content',
   isRead: 'isRead',
   createdAt: 'createdAt',
-  meetingId: 'meetingId',
   taskId: 'taskId',
-  teamId: 'teamId'
+  teamId: 'teamId',
+  meetingId: 'meetingId'
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
-export const MeetingScalarFieldEnum = {
+export const InviteScalarFieldEnum = {
   id: 'id',
-  teamId: 'teamId',
-  title: 'title',
-  description: 'description',
-  scheduledAt: 'scheduledAt',
-  userId: 'userId',
-  status: 'status'
+  token: 'token',
+  teamId: 'teamId'
 } as const
 
-export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum]
+export type InviteScalarFieldEnum = (typeof InviteScalarFieldEnum)[keyof typeof InviteScalarFieldEnum]
 
 
-export const TaskScalarFieldEnum = {
+export const PasswordResetTokenScalarFieldEnum = {
   id: 'id',
-  teamId: 'teamId',
-  title: 'title',
-  description: 'description',
-  dueDate: 'dueDate',
-  userId: 'userId',
-  status: 'status'
+  email: 'email',
+  code: 'code',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
 } as const
 
-export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const SortOrder = {

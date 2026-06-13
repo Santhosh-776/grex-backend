@@ -27,30 +27,30 @@ export type AggregateMeeting = {
 export type MeetingMinAggregateOutputType = {
   id: string | null
   teamId: string | null
+  userId: string | null
   title: string | null
   description: string | null
   scheduledAt: Date | null
-  userId: string | null
   status: $Enums.Status | null
 }
 
 export type MeetingMaxAggregateOutputType = {
   id: string | null
   teamId: string | null
+  userId: string | null
   title: string | null
   description: string | null
   scheduledAt: Date | null
-  userId: string | null
   status: $Enums.Status | null
 }
 
 export type MeetingCountAggregateOutputType = {
   id: number
   teamId: number
+  userId: number
   title: number
   description: number
   scheduledAt: number
-  userId: number
   status: number
   _all: number
 }
@@ -59,30 +59,30 @@ export type MeetingCountAggregateOutputType = {
 export type MeetingMinAggregateInputType = {
   id?: true
   teamId?: true
+  userId?: true
   title?: true
   description?: true
   scheduledAt?: true
-  userId?: true
   status?: true
 }
 
 export type MeetingMaxAggregateInputType = {
   id?: true
   teamId?: true
+  userId?: true
   title?: true
   description?: true
   scheduledAt?: true
-  userId?: true
   status?: true
 }
 
 export type MeetingCountAggregateInputType = {
   id?: true
   teamId?: true
+  userId?: true
   title?: true
   description?: true
   scheduledAt?: true
-  userId?: true
   status?: true
   _all?: true
 }
@@ -162,10 +162,10 @@ export type MeetingGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type MeetingGroupByOutputType = {
   id: string
   teamId: string
+  userId: string
   title: string
   description: string | null
   scheduledAt: Date
-  userId: string
   status: $Enums.Status
   _count: MeetingCountAggregateOutputType | null
   _min: MeetingMinAggregateOutputType | null
@@ -193,13 +193,14 @@ export type MeetingWhereInput = {
   NOT?: Prisma.MeetingWhereInput | Prisma.MeetingWhereInput[]
   id?: Prisma.StringFilter<"Meeting"> | string
   teamId?: Prisma.StringFilter<"Meeting"> | string
+  userId?: Prisma.StringFilter<"Meeting"> | string
   title?: Prisma.StringFilter<"Meeting"> | string
   description?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Meeting"> | Date | string
-  userId?: Prisma.StringFilter<"Meeting"> | string
   status?: Prisma.EnumStatusFilter<"Meeting"> | $Enums.Status
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  participants?: Prisma.MeetingParticipantListRelationFilter
   notes?: Prisma.NoteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
 }
@@ -207,13 +208,14 @@ export type MeetingWhereInput = {
 export type MeetingOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   team?: Prisma.TeamOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
+  participants?: Prisma.MeetingParticipantOrderByRelationAggregateInput
   notes?: Prisma.NoteOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
@@ -224,13 +226,14 @@ export type MeetingWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.MeetingWhereInput[]
   NOT?: Prisma.MeetingWhereInput | Prisma.MeetingWhereInput[]
   teamId?: Prisma.StringFilter<"Meeting"> | string
+  userId?: Prisma.StringFilter<"Meeting"> | string
   title?: Prisma.StringFilter<"Meeting"> | string
   description?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Meeting"> | Date | string
-  userId?: Prisma.StringFilter<"Meeting"> | string
   status?: Prisma.EnumStatusFilter<"Meeting"> | $Enums.Status
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  participants?: Prisma.MeetingParticipantListRelationFilter
   notes?: Prisma.NoteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
 }, "id">
@@ -238,10 +241,10 @@ export type MeetingWhereUniqueInput = Prisma.AtLeast<{
 export type MeetingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   _count?: Prisma.MeetingCountOrderByAggregateInput
   _max?: Prisma.MeetingMaxOrderByAggregateInput
@@ -254,10 +257,10 @@ export type MeetingScalarWhereWithAggregatesInput = {
   NOT?: Prisma.MeetingScalarWhereWithAggregatesInput | Prisma.MeetingScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Meeting"> | string
   teamId?: Prisma.StringWithAggregatesFilter<"Meeting"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"Meeting"> | string
   title?: Prisma.StringWithAggregatesFilter<"Meeting"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Meeting"> | string | null
   scheduledAt?: Prisma.DateTimeWithAggregatesFilter<"Meeting"> | Date | string
-  userId?: Prisma.StringWithAggregatesFilter<"Meeting"> | string
   status?: Prisma.EnumStatusWithAggregatesFilter<"Meeting"> | $Enums.Status
 }
 
@@ -266,9 +269,10 @@ export type MeetingCreateInput = {
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   team: Prisma.TeamCreateNestedOneWithoutMeetingsInput
   createdBy: Prisma.UserCreateNestedOneWithoutMeetingsInput
+  participants?: Prisma.MeetingParticipantCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutMeetingInput
 }
@@ -276,11 +280,12 @@ export type MeetingCreateInput = {
 export type MeetingUncheckedCreateInput = {
   id?: string
   teamId: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMeetingInput
 }
@@ -293,6 +298,7 @@ export type MeetingUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   team?: Prisma.TeamUpdateOneRequiredWithoutMeetingsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMeetingsNestedInput
+  participants?: Prisma.MeetingParticipantUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutMeetingNestedInput
 }
@@ -300,11 +306,12 @@ export type MeetingUpdateInput = {
 export type MeetingUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMeetingNestedInput
 }
@@ -312,11 +319,11 @@ export type MeetingUncheckedUpdateInput = {
 export type MeetingCreateManyInput = {
   id?: string
   teamId: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type MeetingUpdateManyMutationInput = {
@@ -330,10 +337,10 @@ export type MeetingUpdateManyMutationInput = {
 export type MeetingUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
 }
 
@@ -347,39 +354,44 @@ export type MeetingOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type MeetingNullableScalarRelationFilter = {
-  is?: Prisma.MeetingWhereInput | null
-  isNot?: Prisma.MeetingWhereInput | null
-}
-
 export type MeetingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
 export type MeetingMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
 export type MeetingMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+}
+
+export type MeetingScalarRelationFilter = {
+  is?: Prisma.MeetingWhereInput
+  isNot?: Prisma.MeetingWhereInput
+}
+
+export type MeetingNullableScalarRelationFilter = {
+  is?: Prisma.MeetingWhereInput | null
+  isNot?: Prisma.MeetingWhereInput | null
 }
 
 export type MeetingCreateNestedManyWithoutCreatedByInput = {
@@ -466,6 +478,24 @@ export type MeetingUncheckedUpdateManyWithoutTeamNestedInput = {
   deleteMany?: Prisma.MeetingScalarWhereInput | Prisma.MeetingScalarWhereInput[]
 }
 
+export type EnumStatusFieldUpdateOperationsInput = {
+  set?: $Enums.Status
+}
+
+export type MeetingCreateNestedOneWithoutParticipantsInput = {
+  create?: Prisma.XOR<Prisma.MeetingCreateWithoutParticipantsInput, Prisma.MeetingUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.MeetingCreateOrConnectWithoutParticipantsInput
+  connect?: Prisma.MeetingWhereUniqueInput
+}
+
+export type MeetingUpdateOneRequiredWithoutParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.MeetingCreateWithoutParticipantsInput, Prisma.MeetingUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.MeetingCreateOrConnectWithoutParticipantsInput
+  upsert?: Prisma.MeetingUpsertWithoutParticipantsInput
+  connect?: Prisma.MeetingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MeetingUpdateToOneWithWhereWithoutParticipantsInput, Prisma.MeetingUpdateWithoutParticipantsInput>, Prisma.MeetingUncheckedUpdateWithoutParticipantsInput>
+}
+
 export type MeetingCreateNestedOneWithoutNotesInput = {
   create?: Prisma.XOR<Prisma.MeetingCreateWithoutNotesInput, Prisma.MeetingUncheckedCreateWithoutNotesInput>
   connectOrCreate?: Prisma.MeetingCreateOrConnectWithoutNotesInput
@@ -498,17 +528,14 @@ export type MeetingUpdateOneWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MeetingUpdateToOneWithWhereWithoutNotificationsInput, Prisma.MeetingUpdateWithoutNotificationsInput>, Prisma.MeetingUncheckedUpdateWithoutNotificationsInput>
 }
 
-export type EnumStatusFieldUpdateOperationsInput = {
-  set?: $Enums.Status
-}
-
 export type MeetingCreateWithoutCreatedByInput = {
   id?: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   team: Prisma.TeamCreateNestedOneWithoutMeetingsInput
+  participants?: Prisma.MeetingParticipantCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutMeetingInput
 }
@@ -519,7 +546,8 @@ export type MeetingUncheckedCreateWithoutCreatedByInput = {
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMeetingInput
 }
@@ -556,10 +584,10 @@ export type MeetingScalarWhereInput = {
   NOT?: Prisma.MeetingScalarWhereInput | Prisma.MeetingScalarWhereInput[]
   id?: Prisma.StringFilter<"Meeting"> | string
   teamId?: Prisma.StringFilter<"Meeting"> | string
+  userId?: Prisma.StringFilter<"Meeting"> | string
   title?: Prisma.StringFilter<"Meeting"> | string
   description?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Meeting"> | Date | string
-  userId?: Prisma.StringFilter<"Meeting"> | string
   status?: Prisma.EnumStatusFilter<"Meeting"> | $Enums.Status
 }
 
@@ -568,19 +596,21 @@ export type MeetingCreateWithoutTeamInput = {
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   createdBy: Prisma.UserCreateNestedOneWithoutMeetingsInput
+  participants?: Prisma.MeetingParticipantCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutMeetingInput
 }
 
 export type MeetingUncheckedCreateWithoutTeamInput = {
   id?: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMeetingInput
 }
@@ -611,25 +641,91 @@ export type MeetingUpdateManyWithWhereWithoutTeamInput = {
   data: Prisma.XOR<Prisma.MeetingUpdateManyMutationInput, Prisma.MeetingUncheckedUpdateManyWithoutTeamInput>
 }
 
+export type MeetingCreateWithoutParticipantsInput = {
+  id?: string
+  title: string
+  description?: string | null
+  scheduledAt: Date | string
+  status?: $Enums.Status
+  team: Prisma.TeamCreateNestedOneWithoutMeetingsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutMeetingsInput
+  notes?: Prisma.NoteCreateNestedManyWithoutMeetingInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMeetingInput
+}
+
+export type MeetingUncheckedCreateWithoutParticipantsInput = {
+  id?: string
+  teamId: string
+  userId: string
+  title: string
+  description?: string | null
+  scheduledAt: Date | string
+  status?: $Enums.Status
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutMeetingInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMeetingInput
+}
+
+export type MeetingCreateOrConnectWithoutParticipantsInput = {
+  where: Prisma.MeetingWhereUniqueInput
+  create: Prisma.XOR<Prisma.MeetingCreateWithoutParticipantsInput, Prisma.MeetingUncheckedCreateWithoutParticipantsInput>
+}
+
+export type MeetingUpsertWithoutParticipantsInput = {
+  update: Prisma.XOR<Prisma.MeetingUpdateWithoutParticipantsInput, Prisma.MeetingUncheckedUpdateWithoutParticipantsInput>
+  create: Prisma.XOR<Prisma.MeetingCreateWithoutParticipantsInput, Prisma.MeetingUncheckedCreateWithoutParticipantsInput>
+  where?: Prisma.MeetingWhereInput
+}
+
+export type MeetingUpdateToOneWithWhereWithoutParticipantsInput = {
+  where?: Prisma.MeetingWhereInput
+  data: Prisma.XOR<Prisma.MeetingUpdateWithoutParticipantsInput, Prisma.MeetingUncheckedUpdateWithoutParticipantsInput>
+}
+
+export type MeetingUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  team?: Prisma.TeamUpdateOneRequiredWithoutMeetingsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutMeetingsNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutMeetingNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMeetingNestedInput
+}
+
+export type MeetingUncheckedUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutMeetingNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMeetingNestedInput
+}
+
 export type MeetingCreateWithoutNotesInput = {
   id?: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   team: Prisma.TeamCreateNestedOneWithoutMeetingsInput
   createdBy: Prisma.UserCreateNestedOneWithoutMeetingsInput
+  participants?: Prisma.MeetingParticipantCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutMeetingInput
 }
 
 export type MeetingUncheckedCreateWithoutNotesInput = {
   id?: string
   teamId: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutMeetingInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMeetingInput
 }
 
@@ -657,17 +753,19 @@ export type MeetingUpdateWithoutNotesInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   team?: Prisma.TeamUpdateOneRequiredWithoutMeetingsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMeetingsNestedInput
+  participants?: Prisma.MeetingParticipantUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutMeetingNestedInput
 }
 
 export type MeetingUncheckedUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMeetingNestedInput
 }
 
@@ -676,20 +774,22 @@ export type MeetingCreateWithoutNotificationsInput = {
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
   team: Prisma.TeamCreateNestedOneWithoutMeetingsInput
   createdBy: Prisma.UserCreateNestedOneWithoutMeetingsInput
+  participants?: Prisma.MeetingParticipantCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteCreateNestedManyWithoutMeetingInput
 }
 
 export type MeetingUncheckedCreateWithoutNotificationsInput = {
   id?: string
   teamId: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutMeetingInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutMeetingInput
 }
 
@@ -717,17 +817,19 @@ export type MeetingUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   team?: Prisma.TeamUpdateOneRequiredWithoutMeetingsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMeetingsNestedInput
+  participants?: Prisma.MeetingParticipantUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUpdateManyWithoutMeetingNestedInput
 }
 
 export type MeetingUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutMeetingNestedInput
 }
 
@@ -737,7 +839,7 @@ export type MeetingCreateManyCreatedByInput = {
   title: string
   description?: string | null
   scheduledAt: Date | string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type MeetingUpdateWithoutCreatedByInput = {
@@ -747,6 +849,7 @@ export type MeetingUpdateWithoutCreatedByInput = {
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   team?: Prisma.TeamUpdateOneRequiredWithoutMeetingsNestedInput
+  participants?: Prisma.MeetingParticipantUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutMeetingNestedInput
 }
@@ -758,6 +861,7 @@ export type MeetingUncheckedUpdateWithoutCreatedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMeetingNestedInput
 }
@@ -773,11 +877,11 @@ export type MeetingUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type MeetingCreateManyTeamInput = {
   id?: string
+  userId: string
   title: string
   description?: string | null
   scheduledAt: Date | string
-  userId: string
-  status: $Enums.Status
+  status?: $Enums.Status
 }
 
 export type MeetingUpdateWithoutTeamInput = {
@@ -787,27 +891,29 @@ export type MeetingUpdateWithoutTeamInput = {
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdBy?: Prisma.UserUpdateOneRequiredWithoutMeetingsNestedInput
+  participants?: Prisma.MeetingParticipantUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutMeetingNestedInput
 }
 
 export type MeetingUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutMeetingNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutMeetingNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMeetingNestedInput
 }
 
 export type MeetingUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
 }
 
@@ -817,11 +923,13 @@ export type MeetingUncheckedUpdateManyWithoutTeamInput = {
  */
 
 export type MeetingCountOutputType = {
+  participants: number
   notes: number
   notifications: number
 }
 
 export type MeetingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  participants?: boolean | MeetingCountOutputTypeCountParticipantsArgs
   notes?: boolean | MeetingCountOutputTypeCountNotesArgs
   notifications?: boolean | MeetingCountOutputTypeCountNotificationsArgs
 }
@@ -834,6 +942,13 @@ export type MeetingCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the MeetingCountOutputType
    */
   select?: Prisma.MeetingCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MeetingCountOutputType without action
+ */
+export type MeetingCountOutputTypeCountParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MeetingParticipantWhereInput
 }
 
 /**
@@ -854,13 +969,14 @@ export type MeetingCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime
 export type MeetingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   teamId?: boolean
+  userId?: boolean
   title?: boolean
   description?: boolean
   scheduledAt?: boolean
-  userId?: boolean
   status?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  participants?: boolean | Prisma.Meeting$participantsArgs<ExtArgs>
   notes?: boolean | Prisma.Meeting$notesArgs<ExtArgs>
   notifications?: boolean | Prisma.Meeting$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.MeetingCountOutputTypeDefaultArgs<ExtArgs>
@@ -869,10 +985,10 @@ export type MeetingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type MeetingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   teamId?: boolean
+  userId?: boolean
   title?: boolean
   description?: boolean
   scheduledAt?: boolean
-  userId?: boolean
   status?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -881,10 +997,10 @@ export type MeetingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type MeetingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   teamId?: boolean
+  userId?: boolean
   title?: boolean
   description?: boolean
   scheduledAt?: boolean
-  userId?: boolean
   status?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -893,17 +1009,18 @@ export type MeetingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type MeetingSelectScalar = {
   id?: boolean
   teamId?: boolean
+  userId?: boolean
   title?: boolean
   description?: boolean
   scheduledAt?: boolean
-  userId?: boolean
   status?: boolean
 }
 
-export type MeetingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teamId" | "title" | "description" | "scheduledAt" | "userId" | "status", ExtArgs["result"]["meeting"]>
+export type MeetingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "teamId" | "userId" | "title" | "description" | "scheduledAt" | "status", ExtArgs["result"]["meeting"]>
 export type MeetingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  participants?: boolean | Prisma.Meeting$participantsArgs<ExtArgs>
   notes?: boolean | Prisma.Meeting$notesArgs<ExtArgs>
   notifications?: boolean | Prisma.Meeting$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.MeetingCountOutputTypeDefaultArgs<ExtArgs>
@@ -922,16 +1039,17 @@ export type $MeetingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     team: Prisma.$TeamPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
+    participants: Prisma.$MeetingParticipantPayload<ExtArgs>[]
     notes: Prisma.$NotePayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     teamId: string
+    userId: string
     title: string
     description: string | null
     scheduledAt: Date
-    userId: string
     status: $Enums.Status
   }, ExtArgs["result"]["meeting"]>
   composites: {}
@@ -1329,6 +1447,7 @@ export interface Prisma__MeetingClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   team<T extends Prisma.TeamDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamDefaultArgs<ExtArgs>>): Prisma.Prisma__TeamClient<runtime.Types.Result.GetResult<Prisma.$TeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  participants<T extends Prisma.Meeting$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Meeting$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.Meeting$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Meeting$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Meeting$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Meeting$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1362,10 +1481,10 @@ export interface Prisma__MeetingClient<T, Null = never, ExtArgs extends runtime.
 export interface MeetingFieldRefs {
   readonly id: Prisma.FieldRef<"Meeting", 'String'>
   readonly teamId: Prisma.FieldRef<"Meeting", 'String'>
+  readonly userId: Prisma.FieldRef<"Meeting", 'String'>
   readonly title: Prisma.FieldRef<"Meeting", 'String'>
   readonly description: Prisma.FieldRef<"Meeting", 'String'>
   readonly scheduledAt: Prisma.FieldRef<"Meeting", 'DateTime'>
-  readonly userId: Prisma.FieldRef<"Meeting", 'String'>
   readonly status: Prisma.FieldRef<"Meeting", 'Status'>
 }
     
@@ -1760,6 +1879,30 @@ export type MeetingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Meetings to delete.
    */
   limit?: number
+}
+
+/**
+ * Meeting.participants
+ */
+export type Meeting$participantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MeetingParticipant
+   */
+  select?: Prisma.MeetingParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MeetingParticipant
+   */
+  omit?: Prisma.MeetingParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MeetingParticipantInclude<ExtArgs> | null
+  where?: Prisma.MeetingParticipantWhereInput
+  orderBy?: Prisma.MeetingParticipantOrderByWithRelationInput | Prisma.MeetingParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.MeetingParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MeetingParticipantScalarFieldEnum | Prisma.MeetingParticipantScalarFieldEnum[]
 }
 
 /**

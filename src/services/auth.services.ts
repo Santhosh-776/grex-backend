@@ -11,6 +11,14 @@ export const createUserService = async (
     password: string,
     profileImage?: string,
 ) => {
+    const existingUser = await prisma.user.findUnique({
+        where: { email },
+    });
+
+    if (existingUser) {
+        throw new AppError("User with this email already exists", 409);
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
 
     return await prisma.user.create({
@@ -30,14 +38,14 @@ export const loginUserService = async (email: string, password: string) => {
         },
     });
 
-    if (!user) {
-        throw new AppError("User not found", 404);
+    if (!user || !user.hashedPassword) {
+        throw new AppError("Email or password is invalid", 401);
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.hashedPassword);
 
     if (!isPasswordValid) {
-        throw new AppError("Invalid password", 401);
+        throw new AppError("Email or password is invalid", 401);
     }
 
     return user;
@@ -48,4 +56,53 @@ export const createJwtTokenService = async (
     rememberMe?: boolean,
 ) => {
     return JwtUtil.generateToken({ ...user, rememberMe });
+};
+
+export const generateResetCodeService = async (email: string) => {
+    // Check if user exists
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user) {
+        return null; // Return null if user doesn't exist
+    }
+
+    // Generate 6-digit code
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
+
+    // Save to DB
+    await prisma.passwordResetToken.upsert({
+        where: { email },
+        update: { code, expiresAt, createdAt: new Date() },
+        create: { email, code, expiresAt },
+    });
+
+    return code;
+};
+
+export const verifyResetCodeService = async (email: string, code: string) => {
+    const tokenRecord = await prisma.passwordResetToken.findUnique({
+        where: { email },
+    });
+
+    if (!tokenRecord || tokenRecord.code !== code) {
+        throw new AppError("Invalid verification code", 400);
+    }
+
+    if (tokenRecord.expiresAt < new Date()) {
+        throw new AppError("Verification code has expired", 400);
+    }
+
+    return true;
+};
+
+export const resetPasswordService = async (email: string, newPassword: string) => {
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    await prisma.user.update({
+        where: { email },
+        data: { hashedPassword },
+    });
+
+    // Delete the token so it can't be reused
+    await prisma.passwordResetToken.delete({ where: { email } });
 };

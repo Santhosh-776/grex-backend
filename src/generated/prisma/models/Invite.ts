@@ -28,27 +28,18 @@ export type InviteMinAggregateOutputType = {
   id: string | null
   token: string | null
   teamId: string | null
-  createdAt: Date | null
-  expiresAt: Date | null
-  used: boolean | null
 }
 
 export type InviteMaxAggregateOutputType = {
   id: string | null
   token: string | null
   teamId: string | null
-  createdAt: Date | null
-  expiresAt: Date | null
-  used: boolean | null
 }
 
 export type InviteCountAggregateOutputType = {
   id: number
   token: number
   teamId: number
-  createdAt: number
-  expiresAt: number
-  used: number
   _all: number
 }
 
@@ -57,27 +48,18 @@ export type InviteMinAggregateInputType = {
   id?: true
   token?: true
   teamId?: true
-  createdAt?: true
-  expiresAt?: true
-  used?: true
 }
 
 export type InviteMaxAggregateInputType = {
   id?: true
   token?: true
   teamId?: true
-  createdAt?: true
-  expiresAt?: true
-  used?: true
 }
 
 export type InviteCountAggregateInputType = {
   id?: true
   token?: true
   teamId?: true
-  createdAt?: true
-  expiresAt?: true
-  used?: true
   _all?: true
 }
 
@@ -157,9 +139,6 @@ export type InviteGroupByOutputType = {
   id: string
   token: string
   teamId: string
-  createdAt: Date
-  expiresAt: Date | null
-  used: boolean
   _count: InviteCountAggregateOutputType | null
   _min: InviteMinAggregateOutputType | null
   _max: InviteMaxAggregateOutputType | null
@@ -187,9 +166,6 @@ export type InviteWhereInput = {
   id?: Prisma.StringFilter<"Invite"> | string
   token?: Prisma.StringFilter<"Invite"> | string
   teamId?: Prisma.StringFilter<"Invite"> | string
-  createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  expiresAt?: Prisma.DateTimeNullableFilter<"Invite"> | Date | string | null
-  used?: Prisma.BoolFilter<"Invite"> | boolean
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
 }
 
@@ -197,9 +173,6 @@ export type InviteOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   token?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  used?: Prisma.SortOrder
   team?: Prisma.TeamOrderByWithRelationInput
 }
 
@@ -210,9 +183,6 @@ export type InviteWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.InviteWhereInput[]
   NOT?: Prisma.InviteWhereInput | Prisma.InviteWhereInput[]
   teamId?: Prisma.StringFilter<"Invite"> | string
-  createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  expiresAt?: Prisma.DateTimeNullableFilter<"Invite"> | Date | string | null
-  used?: Prisma.BoolFilter<"Invite"> | boolean
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
 }, "id" | "token">
 
@@ -220,9 +190,6 @@ export type InviteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   token?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  used?: Prisma.SortOrder
   _count?: Prisma.InviteCountOrderByAggregateInput
   _max?: Prisma.InviteMaxOrderByAggregateInput
   _min?: Prisma.InviteMinOrderByAggregateInput
@@ -235,17 +202,11 @@ export type InviteScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Invite"> | string
   token?: Prisma.StringWithAggregatesFilter<"Invite"> | string
   teamId?: Prisma.StringWithAggregatesFilter<"Invite"> | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invite"> | Date | string
-  expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invite"> | Date | string | null
-  used?: Prisma.BoolWithAggregatesFilter<"Invite"> | boolean
 }
 
 export type InviteCreateInput = {
   id?: string
   token: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
   team: Prisma.TeamCreateNestedOneWithoutInvitesInput
 }
 
@@ -253,17 +214,11 @@ export type InviteUncheckedCreateInput = {
   id?: string
   token: string
   teamId: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
 }
 
 export type InviteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
   team?: Prisma.TeamUpdateOneRequiredWithoutInvitesNestedInput
 }
 
@@ -271,35 +226,23 @@ export type InviteUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InviteCreateManyInput = {
   id?: string
   token: string
   teamId: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
 }
 
 export type InviteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InviteUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InviteListRelationFilter = {
@@ -316,27 +259,18 @@ export type InviteCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   token?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  used?: Prisma.SortOrder
 }
 
 export type InviteMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   token?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  used?: Prisma.SortOrder
 }
 
 export type InviteMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   token?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  expiresAt?: Prisma.SortOrder
-  used?: Prisma.SortOrder
 }
 
 export type InviteCreateNestedManyWithoutTeamInput = {
@@ -381,28 +315,14 @@ export type InviteUncheckedUpdateManyWithoutTeamNestedInput = {
   deleteMany?: Prisma.InviteScalarWhereInput | Prisma.InviteScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type InviteCreateWithoutTeamInput = {
   id?: string
   token: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
 }
 
 export type InviteUncheckedCreateWithoutTeamInput = {
   id?: string
   token: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
 }
 
 export type InviteCreateOrConnectWithoutTeamInput = {
@@ -438,41 +358,26 @@ export type InviteScalarWhereInput = {
   id?: Prisma.StringFilter<"Invite"> | string
   token?: Prisma.StringFilter<"Invite"> | string
   teamId?: Prisma.StringFilter<"Invite"> | string
-  createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  expiresAt?: Prisma.DateTimeNullableFilter<"Invite"> | Date | string | null
-  used?: Prisma.BoolFilter<"Invite"> | boolean
 }
 
 export type InviteCreateManyTeamInput = {
   id?: string
   token: string
-  createdAt?: Date | string
-  expiresAt?: Date | string | null
-  used?: boolean
 }
 
 export type InviteUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InviteUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InviteUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   token?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  used?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -481,9 +386,6 @@ export type InviteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   token?: boolean
   teamId?: boolean
-  createdAt?: boolean
-  expiresAt?: boolean
-  used?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -491,9 +393,6 @@ export type InviteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   token?: boolean
   teamId?: boolean
-  createdAt?: boolean
-  expiresAt?: boolean
-  used?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -501,9 +400,6 @@ export type InviteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   token?: boolean
   teamId?: boolean
-  createdAt?: boolean
-  expiresAt?: boolean
-  used?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -511,12 +407,9 @@ export type InviteSelectScalar = {
   id?: boolean
   token?: boolean
   teamId?: boolean
-  createdAt?: boolean
-  expiresAt?: boolean
-  used?: boolean
 }
 
-export type InviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "token" | "teamId" | "createdAt" | "expiresAt" | "used", ExtArgs["result"]["invite"]>
+export type InviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "token" | "teamId", ExtArgs["result"]["invite"]>
 export type InviteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }
@@ -536,9 +429,6 @@ export type $InvitePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     token: string
     teamId: string
-    createdAt: Date
-    expiresAt: Date | null
-    used: boolean
   }, ExtArgs["result"]["invite"]>
   composites: {}
 }
@@ -966,9 +856,6 @@ export interface InviteFieldRefs {
   readonly id: Prisma.FieldRef<"Invite", 'String'>
   readonly token: Prisma.FieldRef<"Invite", 'String'>
   readonly teamId: Prisma.FieldRef<"Invite", 'String'>
-  readonly createdAt: Prisma.FieldRef<"Invite", 'DateTime'>
-  readonly expiresAt: Prisma.FieldRef<"Invite", 'DateTime'>
-  readonly used: Prisma.FieldRef<"Invite", 'Boolean'>
 }
     
 
