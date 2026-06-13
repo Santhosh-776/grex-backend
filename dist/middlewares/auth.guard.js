@@ -6,7 +6,7 @@ import { AppError } from "../utils/AppError.js";
  */
 export const authorize = (requiredRole) => {
     return asyncHandler(async (_req, _res, next) => {
-        const user = _req.user;
+        const user = _req.authUser;
         if (!user) {
             throw new AppError("Unauthorized: User not found", 401);
         }
@@ -22,7 +22,7 @@ export const authorize = (requiredRole) => {
  */
 export const authorizeMultiple = (allowedRoles) => {
     return asyncHandler(async (_req, _res, next) => {
-        const user = _req.user;
+        const user = _req.authUser;
         if (!user) {
             throw new AppError("Unauthorized: User not found", 401);
         }
@@ -34,10 +34,10 @@ export const authorizeMultiple = (allowedRoles) => {
 };
 /**
  * Requires user to be authenticated
- * Middleware that ensures req.user is populated
+ * Middleware that ensures req.authUser is populated
  */
 export const requireAuth = asyncHandler(async (req, _res, next) => {
-    if (!req.user?.id) {
+    if (!req.authUser?.id) {
         throw new AppError("Unauthorized: Authentication required", 401);
     }
     next();
@@ -48,7 +48,7 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
  */
 export const requireTeamAccess = () => {
     return asyncHandler(async (req, _res, next) => {
-        const user = req.user;
+        const user = req.authUser;
         const teamId = req.params.teamId;
         if (!user?.id) {
             throw new AppError("Unauthorized: User not found", 401);

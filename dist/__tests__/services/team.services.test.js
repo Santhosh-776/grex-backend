@@ -73,7 +73,6 @@ describe("Team Services", () => {
                 createdBy: userId,
                 createdAt: new Date(),
                 updatedAt: new Date(),
-                updatedAt: new Date(),
                 CreatedByUser: {
                     id: userId,
                     name: "User",
@@ -144,7 +143,6 @@ describe("Team Services", () => {
                     createdBy: userId,
                     createdAt: new Date(),
                     updatedAt: new Date(),
-                    updatedAt: new Date(),
                     members: [],
                 },
                 {
@@ -153,7 +151,6 @@ describe("Team Services", () => {
                     description: "Description 2",
                     createdBy: userId,
                     createdAt: new Date(),
-                    updatedAt: new Date(),
                     updatedAt: new Date(),
                     members: [],
                 },

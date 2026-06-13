@@ -13,44 +13,44 @@ export type AggregateNote = {
 export type NoteMinAggregateOutputType = {
     id: string | null;
     meetingId: string | null;
-    content: string | null;
     userId: string | null;
+    content: string | null;
     createdAt: Date | null;
 };
 export type NoteMaxAggregateOutputType = {
     id: string | null;
     meetingId: string | null;
-    content: string | null;
     userId: string | null;
+    content: string | null;
     createdAt: Date | null;
 };
 export type NoteCountAggregateOutputType = {
     id: number;
     meetingId: number;
-    content: number;
     userId: number;
+    content: number;
     createdAt: number;
     _all: number;
 };
 export type NoteMinAggregateInputType = {
     id?: true;
     meetingId?: true;
-    content?: true;
     userId?: true;
+    content?: true;
     createdAt?: true;
 };
 export type NoteMaxAggregateInputType = {
     id?: true;
     meetingId?: true;
-    content?: true;
     userId?: true;
+    content?: true;
     createdAt?: true;
 };
 export type NoteCountAggregateInputType = {
     id?: true;
     meetingId?: true;
-    content?: true;
     userId?: true;
+    content?: true;
     createdAt?: true;
     _all?: true;
 };
@@ -119,8 +119,8 @@ export type NoteGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type NoteGroupByOutputType = {
     id: string;
     meetingId: string | null;
-    content: string;
     userId: string;
+    content: string;
     createdAt: Date;
     _count: NoteCountAggregateOutputType | null;
     _min: NoteMinAggregateOutputType | null;
@@ -135,8 +135,8 @@ export type NoteWhereInput = {
     NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[];
     id?: Prisma.StringFilter<"Note"> | string;
     meetingId?: Prisma.StringNullableFilter<"Note"> | string | null;
-    content?: Prisma.StringFilter<"Note"> | string;
     userId?: Prisma.StringFilter<"Note"> | string;
+    content?: Prisma.StringFilter<"Note"> | string;
     createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string;
     meeting?: Prisma.XOR<Prisma.MeetingNullableScalarRelationFilter, Prisma.MeetingWhereInput> | null;
     createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
@@ -144,8 +144,8 @@ export type NoteWhereInput = {
 export type NoteOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
     meetingId?: Prisma.SortOrderInput | Prisma.SortOrder;
-    content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    content?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     meeting?: Prisma.MeetingOrderByWithRelationInput;
     createdBy?: Prisma.UserOrderByWithRelationInput;
@@ -156,8 +156,8 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
     OR?: Prisma.NoteWhereInput[];
     NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[];
     meetingId?: Prisma.StringNullableFilter<"Note"> | string | null;
-    content?: Prisma.StringFilter<"Note"> | string;
     userId?: Prisma.StringFilter<"Note"> | string;
+    content?: Prisma.StringFilter<"Note"> | string;
     createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string;
     meeting?: Prisma.XOR<Prisma.MeetingNullableScalarRelationFilter, Prisma.MeetingWhereInput> | null;
     createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
@@ -165,8 +165,8 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
 export type NoteOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
     meetingId?: Prisma.SortOrderInput | Prisma.SortOrder;
-    content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    content?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     _count?: Prisma.NoteCountOrderByAggregateInput;
     _max?: Prisma.NoteMaxOrderByAggregateInput;
@@ -178,8 +178,8 @@ export type NoteScalarWhereWithAggregatesInput = {
     NOT?: Prisma.NoteScalarWhereWithAggregatesInput | Prisma.NoteScalarWhereWithAggregatesInput[];
     id?: Prisma.StringWithAggregatesFilter<"Note"> | string;
     meetingId?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null;
-    content?: Prisma.StringWithAggregatesFilter<"Note"> | string;
     userId?: Prisma.StringWithAggregatesFilter<"Note"> | string;
+    content?: Prisma.StringWithAggregatesFilter<"Note"> | string;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string;
 };
 export type NoteCreateInput = {
@@ -192,8 +192,8 @@ export type NoteCreateInput = {
 export type NoteUncheckedCreateInput = {
     id?: string;
     meetingId?: string | null;
-    content: string;
     userId: string;
+    content: string;
     createdAt?: Date | string;
 };
 export type NoteUpdateInput = {
@@ -206,15 +206,15 @@ export type NoteUpdateInput = {
 export type NoteUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-    content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    content?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type NoteCreateManyInput = {
     id?: string;
     meetingId?: string | null;
-    content: string;
     userId: string;
+    content: string;
     createdAt?: Date | string;
 };
 export type NoteUpdateManyMutationInput = {
@@ -225,8 +225,8 @@ export type NoteUpdateManyMutationInput = {
 export type NoteUncheckedUpdateManyInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-    content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    content?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type NoteListRelationFilter = {
@@ -240,22 +240,22 @@ export type NoteOrderByRelationAggregateInput = {
 export type NoteCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     meetingId?: Prisma.SortOrder;
-    content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    content?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type NoteMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     meetingId?: Prisma.SortOrder;
-    content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    content?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type NoteMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     meetingId?: Prisma.SortOrder;
-    content?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
+    content?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type NoteCreateNestedManyWithoutCreatedByInput = {
@@ -373,8 +373,8 @@ export type NoteScalarWhereInput = {
     NOT?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[];
     id?: Prisma.StringFilter<"Note"> | string;
     meetingId?: Prisma.StringNullableFilter<"Note"> | string | null;
-    content?: Prisma.StringFilter<"Note"> | string;
     userId?: Prisma.StringFilter<"Note"> | string;
+    content?: Prisma.StringFilter<"Note"> | string;
     createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string;
 };
 export type NoteCreateWithoutMeetingInput = {
@@ -385,8 +385,8 @@ export type NoteCreateWithoutMeetingInput = {
 };
 export type NoteUncheckedCreateWithoutMeetingInput = {
     id?: string;
-    content: string;
     userId: string;
+    content: string;
     createdAt?: Date | string;
 };
 export type NoteCreateOrConnectWithoutMeetingInput = {
@@ -436,8 +436,8 @@ export type NoteUncheckedUpdateManyWithoutCreatedByInput = {
 };
 export type NoteCreateManyMeetingInput = {
     id?: string;
-    content: string;
     userId: string;
+    content: string;
     createdAt?: Date | string;
 };
 export type NoteUpdateWithoutMeetingInput = {
@@ -448,21 +448,21 @@ export type NoteUpdateWithoutMeetingInput = {
 };
 export type NoteUncheckedUpdateWithoutMeetingInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    content?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type NoteUncheckedUpdateManyWithoutMeetingInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    content?: Prisma.StringFieldUpdateOperationsInput | string;
     userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    content?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     meetingId?: boolean;
-    content?: boolean;
     userId?: boolean;
+    content?: boolean;
     createdAt?: boolean;
     meeting?: boolean | Prisma.Note$meetingArgs<ExtArgs>;
     createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
@@ -470,8 +470,8 @@ export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     meetingId?: boolean;
-    content?: boolean;
     userId?: boolean;
+    content?: boolean;
     createdAt?: boolean;
     meeting?: boolean | Prisma.Note$meetingArgs<ExtArgs>;
     createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
@@ -479,8 +479,8 @@ export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     meetingId?: boolean;
-    content?: boolean;
     userId?: boolean;
+    content?: boolean;
     createdAt?: boolean;
     meeting?: boolean | Prisma.Note$meetingArgs<ExtArgs>;
     createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
@@ -488,11 +488,11 @@ export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type NoteSelectScalar = {
     id?: boolean;
     meetingId?: boolean;
-    content?: boolean;
     userId?: boolean;
+    content?: boolean;
     createdAt?: boolean;
 };
-export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "meetingId" | "content" | "userId" | "createdAt", ExtArgs["result"]["note"]>;
+export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "meetingId" | "userId" | "content" | "createdAt", ExtArgs["result"]["note"]>;
 export type NoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     meeting?: boolean | Prisma.Note$meetingArgs<ExtArgs>;
     createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
@@ -514,8 +514,8 @@ export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
         meetingId: string | null;
-        content: string;
         userId: string;
+        content: string;
         createdAt: Date;
     }, ExtArgs["result"]["note"]>;
     composites: {};
@@ -875,8 +875,8 @@ export interface Prisma__NoteClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface NoteFieldRefs {
     readonly id: Prisma.FieldRef<"Note", 'String'>;
     readonly meetingId: Prisma.FieldRef<"Note", 'String'>;
-    readonly content: Prisma.FieldRef<"Note", 'String'>;
     readonly userId: Prisma.FieldRef<"Note", 'String'>;
+    readonly content: Prisma.FieldRef<"Note", 'String'>;
     readonly createdAt: Prisma.FieldRef<"Note", 'DateTime'>;
 }
 /**

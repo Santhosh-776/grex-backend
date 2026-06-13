@@ -7,27 +7,38 @@
 *
 * 🟢 You can import this file directly.
 */
-export const NotificationType = {
-    MEETING_REMINDER: 'MEETING_REMINDER',
-    MEETING_UPDATE: 'MEETING_UPDATE',
-    TASK_DUE: 'TASK_DUE',
-    TASK_ASSIGNED: 'TASK_ASSIGNED'
+export const Role = {
+    OWNER: 'OWNER',
+    ADMIN: 'ADMIN',
+    MEMBER: 'MEMBER',
+    VIEWER: 'VIEWER'
 };
 export const TaskStatus = {
     TODO: 'TODO',
     IN_PROGRESS: 'IN_PROGRESS',
-    COMPLETED: 'COMPLETED',
-    OVERDUE: 'OVERDUE'
+    REVIEW: 'REVIEW',
+    DONE: 'DONE'
+};
+export const TaskPriority = {
+    LOW: 'LOW',
+    MEDIUM: 'MEDIUM',
+    HIGH: 'HIGH'
 };
 export const Status = {
     SCHEDULED: 'SCHEDULED',
     ONGOING: 'ONGOING',
     COMPLETED: 'COMPLETED'
 };
-export const Role = {
-    OWNER: 'OWNER',
-    ADMIN: 'ADMIN',
-    MEMBER: 'MEMBER',
-    VIEWER: 'VIEWER'
+export const RsvpStatus = {
+    PENDING: 'PENDING',
+    ACCEPTED: 'ACCEPTED',
+    DECLINED: 'DECLINED',
+    TENTATIVE: 'TENTATIVE'
+};
+export const NotificationType = {
+    MEETING_REMINDER: 'MEETING_REMINDER',
+    MEETING_UPDATE: 'MEETING_UPDATE',
+    TASK_DUE: 'TASK_DUE',
+    TASK_ASSIGNED: 'TASK_ASSIGNED'
 };
 //# sourceMappingURL=enums.js.map

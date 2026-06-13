@@ -5,7 +5,7 @@ export declare function findUserByEmail(email: string): Promise<{
     profileImage: string | null;
     createdAt: Date;
     updatedAt: Date;
-    hashedPassword: string;
+    hashedPassword: string | null;
 } | null>;
 export declare function findUserById(userId: string): Promise<{
     name: string;

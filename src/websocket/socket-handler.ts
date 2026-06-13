@@ -14,6 +14,8 @@ import { JwtUtil } from "../utils/jwt.utils.js";
 import { SOCKET_EVENTS, ROOM_NAMES } from "./events.js";
 import logger from "../utils/logger.js";
 
+let ioInstance: SocketIOServer | null = null;
+
 interface AuthenticatedSocket extends Socket {
     userId?: string;
     email?: string;
@@ -45,6 +47,7 @@ export function initializeSocketIO(
         cors: config.cors,
         transports: ["websocket", "polling"],
     });
+    ioInstance = io;
 
     // Middleware: Authenticate socket connections
     io.use((socket: AuthenticatedSocket, next) => {
@@ -64,6 +67,12 @@ export function initializeSocketIO(
     return io;
 }
 
+function getCookie(cookieString: string | undefined, name: string): string | undefined {
+    if (!cookieString) return undefined;
+    const match = cookieString.match(new RegExp("(^| )" + name + "=([^;]+)"));
+    return match && match[2] ? decodeURIComponent(match[2]) : undefined;
+}
+
 /**
  * Authenticate socket connection using JWT
  */
@@ -71,9 +80,11 @@ function authenticateSocket(
     socket: AuthenticatedSocket,
     next: (err?: Error) => void,
 ): void {
+    const cookieToken = getCookie(socket.handshake.headers.cookie, "auth-token");
     const token =
         socket.handshake.auth.token ||
-        socket.handshake.headers.authorization?.split(" ")[1];
+        socket.handshake.headers.authorization?.split(" ")[1] ||
+        cookieToken;
 
     if (!token) {
         logger.warn({
@@ -85,14 +96,14 @@ function authenticateSocket(
     }
 
     try {
-        const decoded = verifyToken(token) as { userId: string; email: string };
-        socket.userId = decoded.userId;
+        const decoded = JwtUtil.verifyToken(token);
+        socket.userId = decoded.id;
         socket.email = decoded.email;
 
         logger.info({
             msg: "Socket authenticated",
             socketId: socket.id,
-            userId: decoded.userId,
+            userId: decoded.id,
         });
 
         next();
@@ -275,6 +286,24 @@ export function broadcastToTeam(
         event: eventName,
         teamId,
     });
+}
+
+/**
+ * Broadcast event to team room without passing io instance
+ */
+export function broadcastTeamEvent(
+    teamId: string,
+    eventName: string,
+    data: any,
+): void {
+    if (ioInstance) {
+        ioInstance.to(ROOM_NAMES.TEAM(teamId)).emit(eventName, data);
+        logger.info({
+            msg: "Broadcast team event (helper)",
+            event: eventName,
+            teamId,
+        });
+    }
 }
 
 /**

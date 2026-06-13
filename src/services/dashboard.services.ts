@@ -33,10 +33,10 @@ export const getDashboardOverviewService = async (userId: string) => {
     const nextWeek = new Date(today);
     nextWeek.setDate(nextWeek.getDate() + 7);
 
-    const upcomingTasks = await prisma.task.findMany({
+    const upcomingTasks = (await prisma.task.findMany({
         where: {
             userId,
-            status: { not: "COMPLETED" },
+            status: { not: "DONE" },
             dueDate: {
                 lte: nextWeek,
             },
@@ -52,7 +52,7 @@ export const getDashboardOverviewService = async (userId: string) => {
             dueDate: "asc",
         },
         take: 5,
-    });
+    })) as any[];
 
     const tasks = upcomingTasks.map((task) => ({
         id: task.id,

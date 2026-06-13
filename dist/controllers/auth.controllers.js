@@ -17,26 +17,115 @@ export const loginUser = asyncHandler(async (req, res) => {
     logger.info({ email }, "Logging in with the data");
     const user = await loginUserService(email, password);
     const userDto = toUserDto(user);
-    const token = await createJwtTokenService(userDto, rememberMe);
-    logger.info({ userDto, token }, "User logged in successfully");
-    res.cookie("auth-token", token, {
+    const { accessToken, refreshToken, expiresAt } = await createJwtTokenService(userDto, rememberMe);
+    logger.info({ userDto }, "User logged in successfully");
+    const cookieOptions = {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        maxAge: rememberMe ? 7 * 24 * 60 * 60 * 1000 : 60 * 60 * 1000,
+        sameSite: "lax",
+    };
+    res.cookie("auth-token", accessToken, {
+        ...cookieOptions,
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+    res.cookie("refresh-token", refreshToken, {
+        ...cookieOptions,
+        expires: expiresAt,
     });
     sendResponse(res, 200, { user: userDto }, "User Logged In Successfully");
 });
 export const getUserDetails = asyncHandler(async (req, res) => {
-    const user = req.user;
+    const user = req.authUser;
     if (!user) {
         throw new AppError("User Not Found", 404);
     }
     logger.info(user, "User Details");
-    sendResponse(res, 200, { user }, "User Details Fetched Successfully");
+    // user is already a UserDto from the JWT middleware
+    const userDto = user;
+    sendResponse(res, 200, { user: userDto }, "User Details Fetched Successfully");
 });
 export const logoutUser = asyncHandler(async (req, res) => {
+    const refreshToken = req.cookies["refresh-token"];
+    if (refreshToken) {
+        // Find and delete the refresh token from the database
+        const { prisma } = await import("../utils/prisma.js");
+        try {
+            await prisma.refreshToken.delete({ where: { token: refreshToken } });
+        }
+        catch (error) {
+            logger.warn({ error }, "Refresh token not found during logout");
+        }
+    }
     res.clearCookie("auth-token");
+    res.clearCookie("refresh-token");
     sendResponse(res, 200, null, "Logged out successfully");
+});
+export const refreshToken = asyncHandler(async (req, res) => {
+    const token = req.cookies["refresh-token"];
+    if (!token) {
+        throw new AppError("No refresh token provided", 401);
+    }
+    const { refreshAccessTokenService } = await import("../services/auth.services.js");
+    const { accessToken, userDto } = await refreshAccessTokenService(token);
+    res.cookie("auth-token", accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+    sendResponse(res, 200, { user: userDto }, "Token Refreshed Successfully");
+});
+export const oauthCallback = asyncHandler(async (req, res) => {
+    // passport.authenticate will attach the user to req.user if successful
+    const user = req.user;
+    if (!user) {
+        return res.redirect("http://localhost:3000/login?error=oauth_failed");
+    }
+    const userDto = toUserDto(user);
+    // Create a token for the user. We'll default to rememberMe = true for OAuth.
+    const { accessToken, refreshToken: newRefreshToken, expiresAt } = await createJwtTokenService(userDto, true);
+    logger.info({ userDto }, "User logged in via OAuth successfully");
+    const cookieOptions = {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+    };
+    res.cookie("auth-token", accessToken, {
+        ...cookieOptions,
+        maxAge: 15 * 60 * 1000, // 15 minutes
+    });
+    res.cookie("refresh-token", newRefreshToken, {
+        ...cookieOptions,
+        expires: expiresAt,
+    });
+    // Redirect back to frontend dashboard
+    res.redirect("http://localhost:3000/dashboard");
+});
+export const forgotPassword = asyncHandler(async (req, res) => {
+    const { email } = req.body;
+    const { generateResetCodeService } = await import("../services/auth.services.js");
+    const code = await generateResetCodeService(email);
+    if (code) {
+        const { sendVerificationCodeEmail } = await import("../utils/email.utils.js");
+        // Fire and forget the email sending so the user doesn't wait 10 seconds
+        sendVerificationCodeEmail({ to: email, code }).catch((err) => {
+            console.error("Background email sending failed:", err);
+        });
+    }
+    sendResponse(res, 200, null, "If an account exists, a verification code has been sent.");
+});
+export const verifyResetCode = asyncHandler(async (req, res) => {
+    const { email, code } = req.body;
+    const { verifyResetCodeService } = await import("../services/auth.services.js");
+    await verifyResetCodeService(email, code);
+    sendResponse(res, 200, null, "Verification code is valid");
+});
+export const resetPassword = asyncHandler(async (req, res) => {
+    const { email, code, newPassword } = req.body;
+    const { verifyResetCodeService, resetPasswordService } = await import("../services/auth.services.js");
+    // Re-verify the code before resetting
+    await verifyResetCodeService(email, code);
+    await resetPasswordService(email, newPassword);
+    sendResponse(res, 200, null, "Password reset successfully");
 });
 //# sourceMappingURL=auth.controllers.js.map

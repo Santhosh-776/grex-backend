@@ -1,13 +1,11 @@
-import { createTeamService, getAllTeamsService, deleteTeamService, generateInviteLinkService, acceptInviteLinkService, removeMemberService, updateMemberRoleService, } from "../services/teamServices.js";
+import { createTeamService, getAllTeamsService, getTeamDetailsService, updateTeamService, deleteTeamService, generateInviteLinkService, getInviteDetailsService, acceptInviteLinkService, removeMemberService, updateMemberRoleService, } from "../services/teamServices.js";
 import logger from "../utils/logger.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendResponse } from "../utils/response.js";
-import { authErrors } from "../docs/ERROR_HANDLING_GUIDE.js";
-/**
- * Get all teams for current user
- */
+import { authErrors } from "../utils/ERROR_HANDLING_GUIDE.js";
+import { broadcastTeamEvent } from "../websocket/socket-handler.js";
 export const getTeams = asyncHandler(async (req, res) => {
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
     if (!userId) {
         throw authErrors.unauthorized();
     }
@@ -15,12 +13,19 @@ export const getTeams = asyncHandler(async (req, res) => {
     const teams = await getAllTeamsService(userId);
     sendResponse(res, 200, teams, "Teams fetched successfully");
 });
-/**
- * Create a new team
- */
+export const getTeamDetails = asyncHandler(async (req, res) => {
+    const userId = req.authUser?.id;
+    const teamId = req.params.teamId;
+    if (!userId) {
+        throw authErrors.unauthorized();
+    }
+    logger.info({ userId, teamId }, "Fetching team details");
+    const team = await getTeamDetailsService(teamId, userId);
+    sendResponse(res, 200, team, "Team details fetched successfully");
+});
 export const createTeam = asyncHandler(async (req, res) => {
     const { name, description } = req.body;
-    const createdBy = req.user?.id;
+    const createdBy = req.authUser?.id;
     if (!createdBy) {
         throw authErrors.unauthorized();
     }
@@ -28,12 +33,20 @@ export const createTeam = asyncHandler(async (req, res) => {
     const team = await createTeamService({ name, description, createdBy });
     sendResponse(res, 201, team, "Team created successfully");
 });
-/**
- * Delete a team
- */
+export const updateTeam = asyncHandler(async (req, res) => {
+    const teamId = req.params.teamId;
+    const { name, description } = req.body;
+    const requestingUserId = req.authUser?.id;
+    if (!requestingUserId) {
+        throw authErrors.unauthorized();
+    }
+    logger.info({ teamId, requestingUserId }, "Updating team");
+    const updatedTeam = await updateTeamService(teamId, { name, description }, requestingUserId);
+    sendResponse(res, 200, updatedTeam, "Team updated successfully");
+});
 export const deleteTeam = asyncHandler(async (req, res) => {
     const teamId = req.params.teamId;
-    const requestingUserId = req.user?.id;
+    const requestingUserId = req.authUser?.id;
     if (!requestingUserId) {
         throw authErrors.unauthorized();
     }
@@ -41,12 +54,9 @@ export const deleteTeam = asyncHandler(async (req, res) => {
     const result = await deleteTeamService(teamId, requestingUserId);
     sendResponse(res, 200, result, "Team deleted successfully");
 });
-/**
- * Generate an invite link for a team
- */
 export const generateInviteLink = asyncHandler(async (req, res) => {
     const teamId = req.params.teamId;
-    const requestingUserId = req.user?.id;
+    const requestingUserId = req.authUser?.id;
     if (!requestingUserId) {
         throw authErrors.unauthorized();
     }
@@ -54,12 +64,15 @@ export const generateInviteLink = asyncHandler(async (req, res) => {
     const inviteData = await generateInviteLinkService(teamId, requestingUserId);
     sendResponse(res, 200, inviteData, "Invite link generated successfully");
 });
-/**
- * Accept an invite link and join a team
- */
+export const getInviteDetails = asyncHandler(async (req, res) => {
+    const token = req.params.token;
+    logger.info({ token }, "Fetching invite details");
+    const inviteData = await getInviteDetailsService(token);
+    sendResponse(res, 200, inviteData, "Invite details fetched successfully");
+});
 export const acceptInviteLink = asyncHandler(async (req, res) => {
     const { token } = req.body;
-    const userId = req.user?.id;
+    const userId = req.authUser?.id;
     if (!userId) {
         throw authErrors.unauthorized();
     }
@@ -67,33 +80,31 @@ export const acceptInviteLink = asyncHandler(async (req, res) => {
     const result = await acceptInviteLinkService(token, userId);
     sendResponse(res, 200, result, "Invite accepted successfully");
 });
-/**
- * Remove a member from a team
- */
 export const removeMember = asyncHandler(async (req, res) => {
     const teamId = req.params.teamId;
     const memberId = req.params.memberId;
-    const requestingUserId = req.user?.id;
+    const requestingUserId = req.authUser?.id;
     if (!requestingUserId) {
         throw authErrors.unauthorized();
     }
     logger.info({ teamId, memberId, requestingUserId }, "Removing member");
     const result = await removeMemberService(teamId, memberId, requestingUserId);
+    // Broadcast member removed event
+    broadcastTeamEvent(teamId, "members:changed", { memberId, type: "remove" });
     sendResponse(res, 200, result, "Member removed successfully");
 });
-/**
- * Update a member's role
- */
 export const updateMemberRole = asyncHandler(async (req, res) => {
     const teamId = req.params.teamId;
     const memberId = req.params.memberId;
     const { role } = req.body;
-    const requestingUserId = req.user?.id;
+    const requestingUserId = req.authUser?.id;
     if (!requestingUserId) {
         throw authErrors.unauthorized();
     }
     logger.info({ teamId, memberId, role, requestingUserId }, "Updating member role");
     const updated = await updateMemberRoleService(teamId, memberId, role, requestingUserId);
+    // Broadcast role updated event
+    broadcastTeamEvent(teamId, "members:changed", { memberId, role, type: "role_update" });
     sendResponse(res, 200, updated, "Member role updated successfully");
 });
 //# sourceMappingURL=team.controllers.js.map

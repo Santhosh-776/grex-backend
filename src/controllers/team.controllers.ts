@@ -16,6 +16,7 @@ import logger from "../utils/logger.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendResponse } from "../utils/response.js";
 import { authErrors } from "../utils/ERROR_HANDLING_GUIDE.js";
+import { broadcastTeamEvent } from "../websocket/socket-handler.js";
 
 
 
@@ -193,6 +194,9 @@ export const removeMember = asyncHandler(
             requestingUserId,
         );
 
+        // Broadcast member removed event
+        broadcastTeamEvent(teamId, "members:changed", { memberId, type: "remove" });
+
         sendResponse(res, 200, result, "Member removed successfully");
     },
 );
@@ -222,6 +226,9 @@ export const updateMemberRole = asyncHandler(
             role,
             requestingUserId,
         );
+
+        // Broadcast role updated event
+        broadcastTeamEvent(teamId, "members:changed", { memberId, role, type: "role_update" });
 
         sendResponse(res, 200, updated, "Member role updated successfully");
     },

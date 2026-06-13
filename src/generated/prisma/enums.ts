@@ -22,8 +22,8 @@ export type Role = (typeof Role)[keyof typeof Role]
 export const TaskStatus = {
   TODO: 'TODO',
   IN_PROGRESS: 'IN_PROGRESS',
-  COMPLETED: 'COMPLETED',
-  OVERDUE: 'OVERDUE'
+  REVIEW: 'REVIEW',
+  DONE: 'DONE'
 } as const
 
 export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]

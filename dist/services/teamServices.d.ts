@@ -32,8 +32,8 @@ export declare const createTeamService: (teamData: Team) => Promise<{
     name: string;
     id: string;
     createdAt: Date;
-    description: string | null;
     userId: string;
+    description: string | null;
 }>;
 /**
  * Get all teams for a user
@@ -57,9 +57,54 @@ export declare const getAllTeamsService: (userId: string) => Promise<({
     name: string;
     id: string;
     createdAt: Date;
-    description: string | null;
     userId: string;
+    description: string | null;
 })[]>;
+/**
+ * Get details for a specific team
+ */
+export declare const getTeamDetailsService: (teamId: string, userId: string) => Promise<{
+    createdBy: {
+        name: string;
+        id: string;
+        email: string;
+        profileImage: string | null;
+    };
+    members: ({
+        user: {
+            name: string;
+            id: string;
+            email: string;
+            profileImage: string | null;
+        };
+    } & {
+        id: string;
+        userId: string;
+        teamId: string;
+        role: import("../generated/prisma/enums.js").Role;
+        joinedAt: Date;
+    })[];
+} & {
+    name: string;
+    id: string;
+    createdAt: Date;
+    userId: string;
+    description: string | null;
+}>;
+/**
+ * Update a team's details
+ * Only ADMIN or OWNER can update
+ */
+export declare const updateTeamService: (teamId: string, updateData: {
+    name?: string;
+    description?: string;
+}, requestingUserId: string) => Promise<{
+    name: string;
+    id: string;
+    createdAt: Date;
+    userId: string;
+    description: string | null;
+}>;
 /**
  * Delete a team
  * Only ADMIN or OWNER can delete
@@ -77,6 +122,23 @@ export declare const generateInviteLinkService: (teamId: string, requestingUserI
     inviteToken: string;
     inviteUrl: string;
     expiresAt: Date;
+}>;
+/**
+ * Get details of an invite link
+ */
+export declare const getInviteDetailsService: (token: string) => Promise<{
+    team: {
+        name: string;
+        id: string;
+        description: string | null;
+    };
+} & {
+    id: string;
+    createdAt: Date;
+    token: string;
+    expiresAt: Date;
+    teamId: string;
+    used: boolean;
 }>;
 /**
  * Accept an invite link and join a team

@@ -12,7 +12,7 @@ export declare const authorize: (requiredRole: Role) => (req: Request, res: Resp
 export declare const authorizeMultiple: (allowedRoles: Role[]) => (req: Request, res: Response, next: NextFunction) => void;
 /**
  * Requires user to be authenticated
- * Middleware that ensures req.user is populated
+ * Middleware that ensures req.authUser is populated
  */
 export declare const requireAuth: (req: Request, res: Response, next: NextFunction) => void;
 /**

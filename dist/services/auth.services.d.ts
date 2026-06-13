@@ -6,7 +6,7 @@ export declare const createUserService: (name: string, email: string, password: 
     profileImage: string | null;
     createdAt: Date;
     updatedAt: Date;
-    hashedPassword: string;
+    hashedPassword: string | null;
 }>;
 export declare const loginUserService: (email: string, password: string) => Promise<{
     name: string;
@@ -15,7 +15,18 @@ export declare const loginUserService: (email: string, password: string) => Prom
     profileImage: string | null;
     createdAt: Date;
     updatedAt: Date;
-    hashedPassword: string;
+    hashedPassword: string | null;
 }>;
-export declare const createJwtTokenService: (user: UserDto, rememberMe?: boolean) => Promise<string>;
+export declare const createJwtTokenService: (user: UserDto, rememberMe?: boolean) => Promise<{
+    accessToken: string;
+    refreshToken: string;
+    expiresAt: Date;
+}>;
+export declare const refreshAccessTokenService: (refreshToken: string) => Promise<{
+    accessToken: string;
+    userDto: UserDto;
+}>;
+export declare const generateResetCodeService: (email: string) => Promise<string | null>;
+export declare const verifyResetCodeService: (email: string, code: string) => Promise<boolean>;
+export declare const resetPasswordService: (email: string, newPassword: string) => Promise<void>;
 //# sourceMappingURL=auth.services.d.ts.map

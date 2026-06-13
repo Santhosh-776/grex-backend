@@ -1,13 +1,16 @@
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import { config } from "../config/env.config.js";
 import { AppError } from "./AppError.js";
 export class JwtUtil {
     static secret = config.jwt.secret;
     static generateToken(payload) {
-        if (payload.rememberMe) {
-            return jwt.sign(payload, this.secret, { expiresIn: "7d" });
-        }
-        return jwt.sign(payload, this.secret, { expiresIn: "1h" });
+        // Access token is always short-lived (15 minutes) for security
+        return jwt.sign(payload, this.secret, { expiresIn: "15m" });
+    }
+    static generateRefreshToken() {
+        // Generate a secure, opaque random string (e.g. 40 bytes hex)
+        return crypto.randomBytes(40).toString("hex");
     }
     static verifyToken(token) {
         try {

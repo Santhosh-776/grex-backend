@@ -7,7 +7,7 @@ export const autheticate = asyncHandler(async (req, res, next) => {
         throw new AppError("Unauthorized(Token not found)", 401);
     }
     const decodedToken = JwtUtil.verifyToken(token);
-    req.user = decodedToken;
+    req.authUser = decodedToken;
     next();
 });
 //# sourceMappingURL=auth.middleware.js.map

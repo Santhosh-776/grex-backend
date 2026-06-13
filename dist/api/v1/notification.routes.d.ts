@@ -1,0 +1,8 @@
+/**
+ * Notification Routes
+ *
+ * REST API endpoints for notification operations.
+ */
+declare const notificationRouter: import("express-serve-static-core").Router;
+export default notificationRouter;
+//# sourceMappingURL=notification.routes.d.ts.map

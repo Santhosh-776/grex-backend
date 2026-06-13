@@ -19,6 +19,13 @@ import {
     updateMeeting,
     deleteMeeting,
 } from "../../controllers/meeting.controllers.js";
+import {
+    createTask,
+    getTasks,
+    updateTask,
+    updateTaskStatus,
+    deleteTask,
+} from "../../controllers/task.controllers.js";
 import { autheticate } from "../../middlewares/auth.middleware.js";
 import { validateRequest } from "../../middlewares/validation.middleware.js";
 import {
@@ -75,5 +82,12 @@ teamRouter.put(
     updateMeeting,
 );
 teamRouter.delete("/:meetingId", deleteMeeting);
+
+// Tasks
+teamRouter.post("/:teamId/tasks", createTask);
+teamRouter.get("/:teamId/tasks", getTasks);
+teamRouter.patch("/:teamId/tasks/:taskId", updateTask);
+teamRouter.patch("/:teamId/tasks/:taskId/status", updateTaskStatus);
+teamRouter.delete("/:teamId/tasks/:taskId", deleteTask);
 
 export default teamRouter;

@@ -186,7 +186,7 @@ export type TeamMemberScalarWhereWithAggregatesInput = {
 };
 export type TeamMemberCreateInput = {
     id?: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
     team: Prisma.TeamCreateNestedOneWithoutMembersInput;
     user: Prisma.UserCreateNestedOneWithoutTeamsInput;
@@ -195,7 +195,7 @@ export type TeamMemberUncheckedCreateInput = {
     id?: string;
     userId: string;
     teamId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberUpdateInput = {
@@ -216,7 +216,7 @@ export type TeamMemberCreateManyInput = {
     id?: string;
     userId: string;
     teamId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberUpdateManyMutationInput = {
@@ -345,14 +345,14 @@ export type EnumRoleFieldUpdateOperationsInput = {
 };
 export type TeamMemberCreateWithoutUserInput = {
     id?: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
     team: Prisma.TeamCreateNestedOneWithoutMembersInput;
 };
 export type TeamMemberUncheckedCreateWithoutUserInput = {
     id?: string;
     teamId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberCreateOrConnectWithoutUserInput = {
@@ -388,14 +388,14 @@ export type TeamMemberScalarWhereInput = {
 };
 export type TeamMemberCreateWithoutTeamInput = {
     id?: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
     user: Prisma.UserCreateNestedOneWithoutTeamsInput;
 };
 export type TeamMemberUncheckedCreateWithoutTeamInput = {
     id?: string;
     userId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberCreateOrConnectWithoutTeamInput = {
@@ -422,7 +422,7 @@ export type TeamMemberUpdateManyWithWhereWithoutTeamInput = {
 export type TeamMemberCreateManyUserInput = {
     id?: string;
     teamId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberUpdateWithoutUserInput = {
@@ -446,7 +446,7 @@ export type TeamMemberUncheckedUpdateManyWithoutUserInput = {
 export type TeamMemberCreateManyTeamInput = {
     id?: string;
     userId: string;
-    role: $Enums.Role;
+    role?: $Enums.Role;
     joinedAt?: Date | string;
 };
 export type TeamMemberUpdateWithoutTeamInput = {

@@ -40,14 +40,18 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
+    RefreshToken: 'RefreshToken',
     Team: 'Team',
     TeamMember: 'TeamMember',
-    Invite: 'Invite',
-    Note: 'Note',
-    File: 'File',
-    Notification: 'Notification',
+    Channel: 'Channel',
+    Message: 'Message',
+    Task: 'Task',
     Meeting: 'Meeting',
-    Task: 'Task'
+    MeetingParticipant: 'MeetingParticipant',
+    Note: 'Note',
+    Notification: 'Notification',
+    Invite: 'Invite',
+    PasswordResetToken: 'PasswordResetToken'
 };
 /*
  * Enums
@@ -67,12 +71,19 @@ export const UserScalarFieldEnum = {
     updatedAt: 'updatedAt',
     hashedPassword: 'hashedPassword'
 };
+export const RefreshTokenScalarFieldEnum = {
+    id: 'id',
+    token: 'token',
+    userId: 'userId',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+};
 export const TeamScalarFieldEnum = {
     id: 'id',
     name: 'name',
+    description: 'description',
     userId: 'userId',
-    createdAt: 'createdAt',
-    description: 'description'
+    createdAt: 'createdAt'
 };
 export const TeamMemberScalarFieldEnum = {
     id: 'id',
@@ -81,29 +92,50 @@ export const TeamMemberScalarFieldEnum = {
     role: 'role',
     joinedAt: 'joinedAt'
 };
-export const InviteScalarFieldEnum = {
+export const ChannelScalarFieldEnum = {
     id: 'id',
-    token: 'token',
+    name: 'name',
+    teamId: 'teamId'
+};
+export const MessageScalarFieldEnum = {
+    id: 'id',
+    channelId: 'channelId',
+    userId: 'userId',
+    content: 'content',
+    isAiResponse: 'isAiResponse',
+    createdAt: 'createdAt'
+};
+export const TaskScalarFieldEnum = {
+    id: 'id',
     teamId: 'teamId',
-    createdAt: 'createdAt',
-    expiresAt: 'expiresAt',
-    used: 'used'
+    userId: 'userId',
+    title: 'title',
+    description: 'description',
+    dueDate: 'dueDate',
+    status: 'status',
+    priority: 'priority'
+};
+export const MeetingScalarFieldEnum = {
+    id: 'id',
+    teamId: 'teamId',
+    userId: 'userId',
+    title: 'title',
+    description: 'description',
+    scheduledAt: 'scheduledAt',
+    status: 'status'
+};
+export const MeetingParticipantScalarFieldEnum = {
+    id: 'id',
+    meetingId: 'meetingId',
+    userId: 'userId',
+    status: 'status'
 };
 export const NoteScalarFieldEnum = {
     id: 'id',
     meetingId: 'meetingId',
+    userId: 'userId',
     content: 'content',
-    userId: 'userId',
     createdAt: 'createdAt'
-};
-export const FileScalarFieldEnum = {
-    id: 'id',
-    teamId: 'teamId',
-    userId: 'userId',
-    fileUrl: 'fileUrl',
-    fileName: 'fileName',
-    fileType: 'fileType',
-    uploadedAt: 'uploadedAt'
 };
 export const NotificationScalarFieldEnum = {
     id: 'id',
@@ -112,27 +144,24 @@ export const NotificationScalarFieldEnum = {
     content: 'content',
     isRead: 'isRead',
     createdAt: 'createdAt',
-    meetingId: 'meetingId',
     taskId: 'taskId',
-    teamId: 'teamId'
-};
-export const MeetingScalarFieldEnum = {
-    id: 'id',
     teamId: 'teamId',
-    title: 'title',
-    description: 'description',
-    scheduledAt: 'scheduledAt',
-    userId: 'userId',
-    status: 'status'
+    meetingId: 'meetingId'
 };
-export const TaskScalarFieldEnum = {
+export const InviteScalarFieldEnum = {
     id: 'id',
+    token: 'token',
     teamId: 'teamId',
-    title: 'title',
-    description: 'description',
-    dueDate: 'dueDate',
-    userId: 'userId',
-    status: 'status'
+    used: 'used',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+};
+export const PasswordResetTokenScalarFieldEnum = {
+    id: 'id',
+    email: 'email',
+    code: 'code',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
 };
 export const SortOrder = {
     asc: 'asc',

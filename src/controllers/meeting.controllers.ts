@@ -27,9 +27,9 @@ import {
  */
 export const createMeeting = asyncHandler(
     async (req: Request, res: Response) => {
-        const teamId = Array.isArray(req.params.teamId)
+        const teamId = (Array.isArray(req.params.teamId)
             ? req.params.teamId[0]
-            : req.params.teamId;
+            : req.params.teamId) as string;
         const userId = req.authUser?.id;
 
         if (!userId) {
@@ -58,9 +58,9 @@ export const createMeeting = asyncHandler(
  * Get all meetings for a team
  */
 export const getMeetings = asyncHandler(async (req: Request, res: Response) => {
-    const teamId = Array.isArray(req.params.teamId)
+    const teamId = (Array.isArray(req.params.teamId)
         ? req.params.teamId[0]
-        : req.params.teamId;
+        : req.params.teamId) as string;
     const userId = req.authUser?.id;
 
     if (!userId) {
@@ -85,9 +85,9 @@ export const getMeetings = asyncHandler(async (req: Request, res: Response) => {
  * Get a specific meeting
  */
 export const getMeeting = asyncHandler(async (req: Request, res: Response) => {
-    const meetingId = Array.isArray(req.params.meetingId)
+    const meetingId = (Array.isArray(req.params.meetingId)
         ? req.params.meetingId[0]
-        : req.params.meetingId;
+        : req.params.meetingId) as string;
     const userId = req.authUser?.id;
 
     if (!userId) {
@@ -105,9 +105,9 @@ export const getMeeting = asyncHandler(async (req: Request, res: Response) => {
  */
 export const updateMeeting = asyncHandler(
     async (req: Request, res: Response) => {
-        const meetingId = Array.isArray(req.params.meetingId)
+        const meetingId = (Array.isArray(req.params.meetingId)
             ? req.params.meetingId[0]
-            : req.params.meetingId;
+            : req.params.meetingId) as string;
         const userId = req.authUser?.id;
 
         if (!userId) {
@@ -138,9 +138,9 @@ export const updateMeeting = asyncHandler(
  */
 export const deleteMeeting = asyncHandler(
     async (req: Request, res: Response) => {
-        const meetingId = Array.isArray(req.params.meetingId)
+        const meetingId = (Array.isArray(req.params.meetingId)
             ? req.params.meetingId[0]
-            : req.params.meetingId;
+            : req.params.meetingId) as string;
         const userId = req.authUser?.id;
 
         if (!userId) {

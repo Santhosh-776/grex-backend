@@ -8,9 +8,18 @@ import { z } from "zod";
 export declare const createTeamSchema: z.ZodObject<{
     name: z.ZodString;
     description: z.ZodOptional<z.ZodString>;
-    createdBy: z.ZodString;
 }, z.core.$strip>;
 export type CreateTeamInput = z.infer<typeof createTeamSchema>;
+/**
+ * Team Update Validation
+ * - Name: optional, 1-100 chars
+ * - Description: optional, 0-500 chars
+ */
+export declare const updateTeamSchema: z.ZodObject<{
+    name: z.ZodOptional<z.ZodString>;
+    description: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type UpdateTeamInput = z.infer<typeof updateTeamSchema>;
 /**
  * Member Role Update Validation
  * - Role: must be one of the valid team roles

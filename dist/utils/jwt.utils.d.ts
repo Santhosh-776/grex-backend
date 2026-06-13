@@ -4,6 +4,7 @@ export declare class JwtUtil {
     static generateToken(payload: UserDto & {
         rememberMe?: boolean | undefined;
     }): string;
+    static generateRefreshToken(): string;
     static verifyToken(token: string): UserDto;
     static decodeToken(token: string): UserDto | null;
 }

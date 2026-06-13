@@ -123,6 +123,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
+     * `prisma.refreshToken`: Exposes CRUD operations for the **RefreshToken** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more RefreshTokens
+      * const refreshTokens = await prisma.refreshToken.findMany()
+      * ```
+      */
+    get refreshToken(): Prisma.RefreshTokenDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
      * `prisma.team`: Exposes CRUD operations for the **Team** model.
       * Example usage:
       * ```ts
@@ -145,47 +156,36 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
-     * `prisma.invite`: Exposes CRUD operations for the **Invite** model.
+     * `prisma.channel`: Exposes CRUD operations for the **Channel** model.
       * Example usage:
       * ```ts
-      * // Fetch zero or more Invites
-      * const invites = await prisma.invite.findMany()
+      * // Fetch zero or more Channels
+      * const channels = await prisma.channel.findMany()
       * ```
       */
-    get invite(): Prisma.InviteDelegate<ExtArgs, {
+    get channel(): Prisma.ChannelDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
     /**
-     * `prisma.note`: Exposes CRUD operations for the **Note** model.
+     * `prisma.message`: Exposes CRUD operations for the **Message** model.
       * Example usage:
       * ```ts
-      * // Fetch zero or more Notes
-      * const notes = await prisma.note.findMany()
+      * // Fetch zero or more Messages
+      * const messages = await prisma.message.findMany()
       * ```
       */
-    get note(): Prisma.NoteDelegate<ExtArgs, {
+    get message(): Prisma.MessageDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
     /**
-     * `prisma.file`: Exposes CRUD operations for the **File** model.
+     * `prisma.task`: Exposes CRUD operations for the **Task** model.
       * Example usage:
       * ```ts
-      * // Fetch zero or more Files
-      * const files = await prisma.file.findMany()
+      * // Fetch zero or more Tasks
+      * const tasks = await prisma.task.findMany()
       * ```
       */
-    get file(): Prisma.FileDelegate<ExtArgs, {
-        omit: OmitOpts;
-    }>;
-    /**
-     * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
-      * Example usage:
-      * ```ts
-      * // Fetch zero or more Notifications
-      * const notifications = await prisma.notification.findMany()
-      * ```
-      */
-    get notification(): Prisma.NotificationDelegate<ExtArgs, {
+    get task(): Prisma.TaskDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
     /**
@@ -200,14 +200,58 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
-     * `prisma.task`: Exposes CRUD operations for the **Task** model.
+     * `prisma.meetingParticipant`: Exposes CRUD operations for the **MeetingParticipant** model.
       * Example usage:
       * ```ts
-      * // Fetch zero or more Tasks
-      * const tasks = await prisma.task.findMany()
+      * // Fetch zero or more MeetingParticipants
+      * const meetingParticipants = await prisma.meetingParticipant.findMany()
       * ```
       */
-    get task(): Prisma.TaskDelegate<ExtArgs, {
+    get meetingParticipant(): Prisma.MeetingParticipantDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.note`: Exposes CRUD operations for the **Note** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Notes
+      * const notes = await prisma.note.findMany()
+      * ```
+      */
+    get note(): Prisma.NoteDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Notifications
+      * const notifications = await prisma.notification.findMany()
+      * ```
+      */
+    get notification(): Prisma.NotificationDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.invite`: Exposes CRUD operations for the **Invite** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Invites
+      * const invites = await prisma.invite.findMany()
+      * ```
+      */
+    get invite(): Prisma.InviteDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.passwordResetToken`: Exposes CRUD operations for the **PasswordResetToken** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more PasswordResetTokens
+      * const passwordResetTokens = await prisma.passwordResetToken.findMany()
+      * ```
+      */
+    get passwordResetToken(): Prisma.PasswordResetTokenDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
 }

@@ -109,7 +109,7 @@ export async function getNotificationService(
         include: {
             meeting: true,
             task: true,
-            Team: true,
+            team: true,
         },
     });
 

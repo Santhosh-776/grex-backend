@@ -27,14 +27,18 @@ export declare const JsonNull: import("@prisma/client-runtime-utils").JsonNullCl
 export declare const AnyNull: import("@prisma/client-runtime-utils").AnyNullClass;
 export declare const ModelName: {
     readonly User: "User";
+    readonly RefreshToken: "RefreshToken";
     readonly Team: "Team";
     readonly TeamMember: "TeamMember";
-    readonly Invite: "Invite";
-    readonly Note: "Note";
-    readonly File: "File";
-    readonly Notification: "Notification";
-    readonly Meeting: "Meeting";
+    readonly Channel: "Channel";
+    readonly Message: "Message";
     readonly Task: "Task";
+    readonly Meeting: "Meeting";
+    readonly MeetingParticipant: "MeetingParticipant";
+    readonly Note: "Note";
+    readonly Notification: "Notification";
+    readonly Invite: "Invite";
+    readonly PasswordResetToken: "PasswordResetToken";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -54,12 +58,20 @@ export declare const UserScalarFieldEnum: {
     readonly hashedPassword: "hashedPassword";
 };
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
+export declare const RefreshTokenScalarFieldEnum: {
+    readonly id: "id";
+    readonly token: "token";
+    readonly userId: "userId";
+    readonly expiresAt: "expiresAt";
+    readonly createdAt: "createdAt";
+};
+export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum];
 export declare const TeamScalarFieldEnum: {
     readonly id: "id";
     readonly name: "name";
+    readonly description: "description";
     readonly userId: "userId";
     readonly createdAt: "createdAt";
-    readonly description: "description";
 };
 export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum];
 export declare const TeamMemberScalarFieldEnum: {
@@ -70,33 +82,57 @@ export declare const TeamMemberScalarFieldEnum: {
     readonly joinedAt: "joinedAt";
 };
 export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum];
-export declare const InviteScalarFieldEnum: {
+export declare const ChannelScalarFieldEnum: {
     readonly id: "id";
-    readonly token: "token";
+    readonly name: "name";
     readonly teamId: "teamId";
-    readonly createdAt: "createdAt";
-    readonly expiresAt: "expiresAt";
-    readonly used: "used";
 };
-export type InviteScalarFieldEnum = (typeof InviteScalarFieldEnum)[keyof typeof InviteScalarFieldEnum];
+export type ChannelScalarFieldEnum = (typeof ChannelScalarFieldEnum)[keyof typeof ChannelScalarFieldEnum];
+export declare const MessageScalarFieldEnum: {
+    readonly id: "id";
+    readonly channelId: "channelId";
+    readonly userId: "userId";
+    readonly content: "content";
+    readonly isAiResponse: "isAiResponse";
+    readonly createdAt: "createdAt";
+};
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum];
+export declare const TaskScalarFieldEnum: {
+    readonly id: "id";
+    readonly teamId: "teamId";
+    readonly userId: "userId";
+    readonly title: "title";
+    readonly description: "description";
+    readonly dueDate: "dueDate";
+    readonly status: "status";
+    readonly priority: "priority";
+};
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum];
+export declare const MeetingScalarFieldEnum: {
+    readonly id: "id";
+    readonly teamId: "teamId";
+    readonly userId: "userId";
+    readonly title: "title";
+    readonly description: "description";
+    readonly scheduledAt: "scheduledAt";
+    readonly status: "status";
+};
+export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum];
+export declare const MeetingParticipantScalarFieldEnum: {
+    readonly id: "id";
+    readonly meetingId: "meetingId";
+    readonly userId: "userId";
+    readonly status: "status";
+};
+export type MeetingParticipantScalarFieldEnum = (typeof MeetingParticipantScalarFieldEnum)[keyof typeof MeetingParticipantScalarFieldEnum];
 export declare const NoteScalarFieldEnum: {
     readonly id: "id";
     readonly meetingId: "meetingId";
-    readonly content: "content";
     readonly userId: "userId";
+    readonly content: "content";
     readonly createdAt: "createdAt";
 };
 export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof NoteScalarFieldEnum];
-export declare const FileScalarFieldEnum: {
-    readonly id: "id";
-    readonly teamId: "teamId";
-    readonly userId: "userId";
-    readonly fileUrl: "fileUrl";
-    readonly fileName: "fileName";
-    readonly fileType: "fileType";
-    readonly uploadedAt: "uploadedAt";
-};
-export type FileScalarFieldEnum = (typeof FileScalarFieldEnum)[keyof typeof FileScalarFieldEnum];
 export declare const NotificationScalarFieldEnum: {
     readonly id: "id";
     readonly userId: "userId";
@@ -104,31 +140,28 @@ export declare const NotificationScalarFieldEnum: {
     readonly content: "content";
     readonly isRead: "isRead";
     readonly createdAt: "createdAt";
-    readonly meetingId: "meetingId";
     readonly taskId: "taskId";
     readonly teamId: "teamId";
+    readonly meetingId: "meetingId";
 };
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum];
-export declare const MeetingScalarFieldEnum: {
+export declare const InviteScalarFieldEnum: {
     readonly id: "id";
+    readonly token: "token";
     readonly teamId: "teamId";
-    readonly title: "title";
-    readonly description: "description";
-    readonly scheduledAt: "scheduledAt";
-    readonly userId: "userId";
-    readonly status: "status";
+    readonly used: "used";
+    readonly expiresAt: "expiresAt";
+    readonly createdAt: "createdAt";
 };
-export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum];
-export declare const TaskScalarFieldEnum: {
+export type InviteScalarFieldEnum = (typeof InviteScalarFieldEnum)[keyof typeof InviteScalarFieldEnum];
+export declare const PasswordResetTokenScalarFieldEnum: {
     readonly id: "id";
-    readonly teamId: "teamId";
-    readonly title: "title";
-    readonly description: "description";
-    readonly dueDate: "dueDate";
-    readonly userId: "userId";
-    readonly status: "status";
+    readonly email: "email";
+    readonly code: "code";
+    readonly expiresAt: "expiresAt";
+    readonly createdAt: "createdAt";
 };
-export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum];
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";

@@ -8,6 +8,11 @@ export * from './enums.js';
  */
 export type User = Prisma.UserModel;
 /**
+ * Model RefreshToken
+ *
+ */
+export type RefreshToken = Prisma.RefreshTokenModel;
+/**
  * Model Team
  *
  */
@@ -18,33 +23,48 @@ export type Team = Prisma.TeamModel;
  */
 export type TeamMember = Prisma.TeamMemberModel;
 /**
- * Model Invite
+ * Model Channel
  *
  */
-export type Invite = Prisma.InviteModel;
+export type Channel = Prisma.ChannelModel;
 /**
- * Model Note
+ * Model Message
  *
  */
-export type Note = Prisma.NoteModel;
+export type Message = Prisma.MessageModel;
 /**
- * Model File
+ * Model Task
  *
  */
-export type File = Prisma.FileModel;
-/**
- * Model Notification
- *
- */
-export type Notification = Prisma.NotificationModel;
+export type Task = Prisma.TaskModel;
 /**
  * Model Meeting
  *
  */
 export type Meeting = Prisma.MeetingModel;
 /**
- * Model Task
+ * Model MeetingParticipant
  *
  */
-export type Task = Prisma.TaskModel;
+export type MeetingParticipant = Prisma.MeetingParticipantModel;
+/**
+ * Model Note
+ *
+ */
+export type Note = Prisma.NoteModel;
+/**
+ * Model Notification
+ *
+ */
+export type Notification = Prisma.NotificationModel;
+/**
+ * Model Invite
+ *
+ */
+export type Invite = Prisma.InviteModel;
+/**
+ * Model PasswordResetToken
+ *
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel;
 //# sourceMappingURL=browser.d.ts.map
