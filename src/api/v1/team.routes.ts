@@ -38,6 +38,20 @@ import {
     createMeetingSchema,
     updateMeetingSchema,
 } from "../../validators/meeting.validator.js";
+import {
+    getChannels,
+    createChannel,
+    getMessages,
+    sendMessage,
+    deleteMessage,
+    togglePinMessage,
+    toggleReaction,
+} from "../../controllers/chat.controllers.js";
+import {
+    createChannelSchema,
+    sendMessageSchema,
+    toggleReactionSchema,
+} from "../../validators/chat.validator.js";
 
 const teamRouter = Router();
 
@@ -89,5 +103,14 @@ teamRouter.get("/:teamId/tasks", getTasks);
 teamRouter.patch("/:teamId/tasks/:taskId", updateTask);
 teamRouter.patch("/:teamId/tasks/:taskId/status", updateTaskStatus);
 teamRouter.delete("/:teamId/tasks/:taskId", deleteTask);
+
+// Chat & Channels
+teamRouter.get("/:teamId/channels", getChannels);
+teamRouter.post("/:teamId/channels", validateRequest(createChannelSchema), createChannel);
+teamRouter.get("/:teamId/channels/:channelId/messages", getMessages);
+teamRouter.post("/:teamId/channels/:channelId/messages", validateRequest(sendMessageSchema), sendMessage);
+teamRouter.delete("/:teamId/channels/:channelId/messages/:messageId", deleteMessage);
+teamRouter.patch("/:teamId/channels/:channelId/messages/:messageId/pin", togglePinMessage);
+teamRouter.post("/:teamId/channels/:channelId/messages/:messageId/reactions", validateRequest(toggleReactionSchema), toggleReaction);
 
 export default teamRouter;

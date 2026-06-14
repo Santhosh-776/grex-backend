@@ -204,6 +204,7 @@ export type UserWhereInput = {
   notes?: Prisma.NoteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
+  reactions?: Prisma.ReactionListRelationFilter
   meetings?: Prisma.MeetingListRelationFilter
   attendances?: Prisma.MeetingParticipantListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
@@ -223,6 +224,7 @@ export type UserOrderByWithRelationInput = {
   notes?: Prisma.NoteOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   messages?: Prisma.MessageOrderByRelationAggregateInput
+  reactions?: Prisma.ReactionOrderByRelationAggregateInput
   meetings?: Prisma.MeetingOrderByRelationAggregateInput
   attendances?: Prisma.MeetingParticipantOrderByRelationAggregateInput
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
@@ -245,6 +247,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.NoteListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   messages?: Prisma.MessageListRelationFilter
+  reactions?: Prisma.ReactionListRelationFilter
   meetings?: Prisma.MeetingListRelationFilter
   attendances?: Prisma.MeetingParticipantListRelationFilter
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
@@ -290,6 +293,7 @@ export type UserCreateInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -309,6 +313,7 @@ export type UserUncheckedCreateInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -328,6 +333,7 @@ export type UserUpdateInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -347,6 +353,7 @@ export type UserUncheckedUpdateInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -492,6 +499,20 @@ export type UserUpdateOneWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesInput, Prisma.UserUpdateWithoutMessagesInput>, Prisma.UserUncheckedUpdateWithoutMessagesInput>
 }
 
+export type UserCreateNestedOneWithoutReactionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReactionsInput, Prisma.UserUncheckedCreateWithoutReactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReactionsInput, Prisma.UserUncheckedCreateWithoutReactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReactionsInput
+  upsert?: Prisma.UserUpsertWithoutReactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReactionsInput, Prisma.UserUpdateWithoutReactionsInput>, Prisma.UserUncheckedUpdateWithoutReactionsInput>
+}
+
 export type UserCreateNestedOneWithoutTasksInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
@@ -576,6 +597,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
 }
@@ -594,6 +616,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
 }
@@ -628,6 +651,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
 }
@@ -646,6 +670,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -663,6 +688,7 @@ export type UserCreateWithoutCreatedTeamsInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -681,6 +707,7 @@ export type UserUncheckedCreateWithoutCreatedTeamsInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -715,6 +742,7 @@ export type UserUpdateWithoutCreatedTeamsInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -733,6 +761,7 @@ export type UserUncheckedUpdateWithoutCreatedTeamsInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -751,6 +780,7 @@ export type UserCreateWithoutTeamsInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -769,6 +799,7 @@ export type UserUncheckedCreateWithoutTeamsInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -803,6 +834,7 @@ export type UserUpdateWithoutTeamsInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -821,6 +853,7 @@ export type UserUncheckedUpdateWithoutTeamsInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -839,6 +872,7 @@ export type UserCreateWithoutMessagesInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -857,6 +891,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -891,6 +926,7 @@ export type UserUpdateWithoutMessagesInput = {
   tasks?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -909,6 +945,99 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
+  meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReactionsInput = {
+  id?: string
+  name: string
+  email: string
+  profileImage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hashedPassword?: string | null
+  teams?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  createdTeams?: Prisma.TeamCreateNestedManyWithoutCreatedByInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReactionsInput = {
+  id?: string
+  name: string
+  email: string
+  profileImage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hashedPassword?: string | null
+  teams?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  createdTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutCreatedByInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
+  attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReactionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReactionsInput, Prisma.UserUncheckedCreateWithoutReactionsInput>
+}
+
+export type UserUpsertWithoutReactionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReactionsInput, Prisma.UserUncheckedUpdateWithoutReactionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReactionsInput, Prisma.UserUncheckedCreateWithoutReactionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReactionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReactionsInput, Prisma.UserUncheckedUpdateWithoutReactionsInput>
+}
+
+export type UserUpdateWithoutReactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hashedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teams?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  createdTeams?: Prisma.TeamUpdateManyWithoutCreatedByNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
+  attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hashedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teams?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdTeams?: Prisma.TeamUncheckedUpdateManyWithoutCreatedByNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -927,6 +1056,7 @@ export type UserCreateWithoutTasksInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -945,6 +1075,7 @@ export type UserUncheckedCreateWithoutTasksInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -979,6 +1110,7 @@ export type UserUpdateWithoutTasksInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -997,6 +1129,7 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1016,6 +1149,7 @@ export type UserCreateWithoutMeetingsInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
 }
@@ -1034,6 +1168,7 @@ export type UserUncheckedCreateWithoutMeetingsInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1068,6 +1203,7 @@ export type UserUpdateWithoutMeetingsInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
 }
@@ -1086,6 +1222,7 @@ export type UserUncheckedUpdateWithoutMeetingsInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1104,6 +1241,7 @@ export type UserCreateWithoutAttendancesInput = {
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
 }
@@ -1122,6 +1260,7 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1156,6 +1295,7 @@ export type UserUpdateWithoutAttendancesInput = {
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
 }
@@ -1174,6 +1314,7 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1191,6 +1332,7 @@ export type UserCreateWithoutNotesInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -1209,6 +1351,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1243,6 +1386,7 @@ export type UserUpdateWithoutNotesInput = {
   tasks?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -1261,6 +1405,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1279,6 +1424,7 @@ export type UserCreateWithoutNotificationsInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
   notes?: Prisma.NoteCreateNestedManyWithoutCreatedByInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -1297,6 +1443,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCreatedByInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUserInput
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   attendances?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutUserInput
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1331,6 +1478,7 @@ export type UserUpdateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
   notes?: Prisma.NoteUpdateManyWithoutCreatedByNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -1349,6 +1497,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutCreatedByNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUserNestedInput
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   attendances?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutUserNestedInput
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1366,6 +1515,7 @@ export type UserCountOutputType = {
   notes: number
   notifications: number
   messages: number
+  reactions: number
   meetings: number
   attendances: number
   refreshTokens: number
@@ -1378,6 +1528,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notes?: boolean | UserCountOutputTypeCountNotesArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   messages?: boolean | UserCountOutputTypeCountMessagesArgs
+  reactions?: boolean | UserCountOutputTypeCountReactionsArgs
   meetings?: boolean | UserCountOutputTypeCountMeetingsArgs
   attendances?: boolean | UserCountOutputTypeCountAttendancesArgs
   refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs
@@ -1438,6 +1589,13 @@ export type UserCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.E
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountReactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountMeetingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MeetingWhereInput
 }
@@ -1471,6 +1629,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notes?: boolean | Prisma.User$notesArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
+  reactions?: boolean | Prisma.User$reactionsArgs<ExtArgs>
   meetings?: boolean | Prisma.User$meetingsArgs<ExtArgs>
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
@@ -1515,6 +1674,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notes?: boolean | Prisma.User$notesArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
+  reactions?: boolean | Prisma.User$reactionsArgs<ExtArgs>
   meetings?: boolean | Prisma.User$meetingsArgs<ExtArgs>
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
@@ -1532,6 +1692,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notes: Prisma.$NotePayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     messages: Prisma.$MessagePayload<ExtArgs>[]
+    reactions: Prisma.$ReactionPayload<ExtArgs>[]
     meetings: Prisma.$MeetingPayload<ExtArgs>[]
     attendances: Prisma.$MeetingParticipantPayload<ExtArgs>[]
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
@@ -1944,6 +2105,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notes<T extends Prisma.User$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.User$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reactions<T extends Prisma.User$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   meetings<T extends Prisma.User$meetingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$meetingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendances<T extends Prisma.User$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refreshTokens<T extends Prisma.User$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2512,6 +2674,30 @@ export type User$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
+}
+
+/**
+ * User.reactions
+ */
+export type User$reactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reaction
+   */
+  select?: Prisma.ReactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reaction
+   */
+  omit?: Prisma.ReactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReactionInclude<ExtArgs> | null
+  where?: Prisma.ReactionWhereInput
+  orderBy?: Prisma.ReactionOrderByWithRelationInput | Prisma.ReactionOrderByWithRelationInput[]
+  cursor?: Prisma.ReactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReactionScalarFieldEnum | Prisma.ReactionScalarFieldEnum[]
 }
 
 /**

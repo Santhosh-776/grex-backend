@@ -57,6 +57,7 @@ export const ModelName = {
   TeamMember: 'TeamMember',
   Channel: 'Channel',
   Message: 'Message',
+  Reaction: 'Reaction',
   Task: 'Task',
   Meeting: 'Meeting',
   MeetingParticipant: 'MeetingParticipant',
@@ -143,10 +144,23 @@ export const MessageScalarFieldEnum = {
   userId: 'userId',
   content: 'content',
   isAiResponse: 'isAiResponse',
+  isPinned: 'isPinned',
+  replyToId: 'replyToId',
   createdAt: 'createdAt'
 } as const
 
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
+export const ReactionScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  userId: 'userId',
+  emoji: 'emoji',
+  createdAt: 'createdAt'
+} as const
+
+export type ReactionScalarFieldEnum = (typeof ReactionScalarFieldEnum)[keyof typeof ReactionScalarFieldEnum]
 
 
 export const TaskScalarFieldEnum = {

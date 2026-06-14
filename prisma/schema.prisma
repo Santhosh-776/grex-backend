@@ -22,6 +22,7 @@ model User {
   notes         Note[]
   notifications Notification[]
   messages      Message[]
+  reactions     Reaction[]
   meetings      Meeting[]            @relation("CreatedBy")
   attendances   MeetingParticipant[]
   refreshTokens RefreshToken[]
@@ -84,12 +85,30 @@ model Message {
   userId       String?
   content      String
   isAiResponse Boolean  @default(false)
+  isPinned     Boolean  @default(false)
+  replyToId    String?
   createdAt    DateTime @default(now())
 
-  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
-  sender  User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  channel      Channel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  sender       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  replyTo      Message?  @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies      Message[] @relation("MessageReplies")
+  reactions    Reaction[]
 
   @@index([channelId, createdAt]) // Performance optimization
+}
+
+model Reaction {
+  id        String   @id @default(uuid())
+  messageId String
+  userId    String
+  emoji     String
+  createdAt DateTime @default(now())
+
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId, emoji])
 }
 
 // --- TASKS & MEETINGS MODULE ---
