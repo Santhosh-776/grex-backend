@@ -65,6 +65,11 @@ export const config = {
             process.env.LOG_LEVEL ||
             (process.env.NODE_ENV === "production" ? "info" : "debug"),
     },
+
+    // AI Service
+    aiService: {
+        url: process.env.AI_SERVICE_URL || "http://localhost:8000",
+    },
 } as const;
 
 export type Config = typeof config;

@@ -45,13 +45,16 @@ export const ModelName = {
     TeamMember: 'TeamMember',
     Channel: 'Channel',
     Message: 'Message',
+    Reaction: 'Reaction',
+    MessageRead: 'MessageRead',
     Task: 'Task',
     Meeting: 'Meeting',
     MeetingParticipant: 'MeetingParticipant',
     Note: 'Note',
     Notification: 'Notification',
     Invite: 'Invite',
-    PasswordResetToken: 'PasswordResetToken'
+    PasswordResetToken: 'PasswordResetToken',
+    TeamFile: 'TeamFile'
 };
 /*
  * Enums
@@ -103,7 +106,22 @@ export const MessageScalarFieldEnum = {
     userId: 'userId',
     content: 'content',
     isAiResponse: 'isAiResponse',
+    isPinned: 'isPinned',
+    replyToId: 'replyToId',
     createdAt: 'createdAt'
+};
+export const ReactionScalarFieldEnum = {
+    id: 'id',
+    messageId: 'messageId',
+    userId: 'userId',
+    emoji: 'emoji',
+    createdAt: 'createdAt'
+};
+export const MessageReadScalarFieldEnum = {
+    id: 'id',
+    messageId: 'messageId',
+    userId: 'userId',
+    seenAt: 'seenAt'
 };
 export const TaskScalarFieldEnum = {
     id: 'id',
@@ -146,7 +164,8 @@ export const NotificationScalarFieldEnum = {
     createdAt: 'createdAt',
     taskId: 'taskId',
     teamId: 'teamId',
-    meetingId: 'meetingId'
+    meetingId: 'meetingId',
+    messageId: 'messageId'
 };
 export const InviteScalarFieldEnum = {
     id: 'id',
@@ -162,6 +181,17 @@ export const PasswordResetTokenScalarFieldEnum = {
     code: 'code',
     expiresAt: 'expiresAt',
     createdAt: 'createdAt'
+};
+export const TeamFileScalarFieldEnum = {
+    id: 'id',
+    teamId: 'teamId',
+    name: 'name',
+    type: 'type',
+    size: 'size',
+    url: 'url',
+    ownerId: 'ownerId',
+    uploadedAt: 'uploadedAt',
+    addedToKnowledgeBase: 'addedToKnowledgeBase'
 };
 export const SortOrder = {
     asc: 'asc',

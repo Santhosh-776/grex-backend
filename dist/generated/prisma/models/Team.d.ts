@@ -145,6 +145,7 @@ export type TeamWhereInput = {
     channels?: Prisma.ChannelListRelationFilter;
     invites?: Prisma.InviteListRelationFilter;
     notifications?: Prisma.NotificationListRelationFilter;
+    files?: Prisma.TeamFileListRelationFilter;
 };
 export type TeamOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -159,6 +160,7 @@ export type TeamOrderByWithRelationInput = {
     channels?: Prisma.ChannelOrderByRelationAggregateInput;
     invites?: Prisma.InviteOrderByRelationAggregateInput;
     notifications?: Prisma.NotificationOrderByRelationAggregateInput;
+    files?: Prisma.TeamFileOrderByRelationAggregateInput;
 };
 export type TeamWhereUniqueInput = Prisma.AtLeast<{
     id?: string;
@@ -176,6 +178,7 @@ export type TeamWhereUniqueInput = Prisma.AtLeast<{
     channels?: Prisma.ChannelListRelationFilter;
     invites?: Prisma.InviteListRelationFilter;
     notifications?: Prisma.NotificationListRelationFilter;
+    files?: Prisma.TeamFileListRelationFilter;
 }, "id">;
 export type TeamOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -209,6 +212,7 @@ export type TeamCreateInput = {
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateInput = {
     id?: string;
@@ -222,6 +226,7 @@ export type TeamUncheckedCreateInput = {
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -235,6 +240,7 @@ export type TeamUpdateInput = {
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -248,6 +254,7 @@ export type TeamUncheckedUpdateInput = {
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateManyInput = {
     id?: string;
@@ -418,6 +425,18 @@ export type TeamUpdateOneRequiredWithoutInvitesNestedInput = {
     connect?: Prisma.TeamWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutInvitesInput, Prisma.TeamUpdateWithoutInvitesInput>, Prisma.TeamUncheckedUpdateWithoutInvitesInput>;
 };
+export type TeamCreateNestedOneWithoutFilesInput = {
+    create?: Prisma.XOR<Prisma.TeamCreateWithoutFilesInput, Prisma.TeamUncheckedCreateWithoutFilesInput>;
+    connectOrCreate?: Prisma.TeamCreateOrConnectWithoutFilesInput;
+    connect?: Prisma.TeamWhereUniqueInput;
+};
+export type TeamUpdateOneRequiredWithoutFilesNestedInput = {
+    create?: Prisma.XOR<Prisma.TeamCreateWithoutFilesInput, Prisma.TeamUncheckedCreateWithoutFilesInput>;
+    connectOrCreate?: Prisma.TeamCreateOrConnectWithoutFilesInput;
+    upsert?: Prisma.TeamUpsertWithoutFilesInput;
+    connect?: Prisma.TeamWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutFilesInput, Prisma.TeamUpdateWithoutFilesInput>, Prisma.TeamUncheckedUpdateWithoutFilesInput>;
+};
 export type TeamCreateWithoutCreatedByInput = {
     id?: string;
     name: string;
@@ -429,6 +448,7 @@ export type TeamCreateWithoutCreatedByInput = {
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutCreatedByInput = {
     id?: string;
@@ -441,6 +461,7 @@ export type TeamUncheckedCreateWithoutCreatedByInput = {
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutCreatedByInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -484,6 +505,7 @@ export type TeamCreateWithoutMembersInput = {
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutMembersInput = {
     id?: string;
@@ -496,6 +518,7 @@ export type TeamUncheckedCreateWithoutMembersInput = {
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutMembersInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -521,6 +544,7 @@ export type TeamUpdateWithoutMembersInput = {
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutMembersInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -533,6 +557,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateWithoutChannelsInput = {
     id?: string;
@@ -545,6 +570,7 @@ export type TeamCreateWithoutChannelsInput = {
     meetings?: Prisma.MeetingCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutChannelsInput = {
     id?: string;
@@ -557,6 +583,7 @@ export type TeamUncheckedCreateWithoutChannelsInput = {
     meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutChannelsInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -582,6 +609,7 @@ export type TeamUpdateWithoutChannelsInput = {
     meetings?: Prisma.MeetingUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutChannelsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -594,6 +622,7 @@ export type TeamUncheckedUpdateWithoutChannelsInput = {
     meetings?: Prisma.MeetingUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateWithoutTasksInput = {
     id?: string;
@@ -606,6 +635,7 @@ export type TeamCreateWithoutTasksInput = {
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutTasksInput = {
     id?: string;
@@ -618,6 +648,7 @@ export type TeamUncheckedCreateWithoutTasksInput = {
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutTasksInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -643,6 +674,7 @@ export type TeamUpdateWithoutTasksInput = {
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutTasksInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -655,6 +687,7 @@ export type TeamUncheckedUpdateWithoutTasksInput = {
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateWithoutMeetingsInput = {
     id?: string;
@@ -667,6 +700,7 @@ export type TeamCreateWithoutMeetingsInput = {
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutMeetingsInput = {
     id?: string;
@@ -679,6 +713,7 @@ export type TeamUncheckedCreateWithoutMeetingsInput = {
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutMeetingsInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -704,6 +739,7 @@ export type TeamUpdateWithoutMeetingsInput = {
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutMeetingsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -716,6 +752,7 @@ export type TeamUncheckedUpdateWithoutMeetingsInput = {
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateWithoutNotificationsInput = {
     id?: string;
@@ -728,6 +765,7 @@ export type TeamCreateWithoutNotificationsInput = {
     meetings?: Prisma.MeetingCreateNestedManyWithoutTeamInput;
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutNotificationsInput = {
     id?: string;
@@ -740,6 +778,7 @@ export type TeamUncheckedCreateWithoutNotificationsInput = {
     meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutTeamInput;
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutNotificationsInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -765,6 +804,7 @@ export type TeamUpdateWithoutNotificationsInput = {
     meetings?: Prisma.MeetingUpdateManyWithoutTeamNestedInput;
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutNotificationsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -777,6 +817,7 @@ export type TeamUncheckedUpdateWithoutNotificationsInput = {
     meetings?: Prisma.MeetingUncheckedUpdateManyWithoutTeamNestedInput;
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateWithoutInvitesInput = {
     id?: string;
@@ -789,6 +830,7 @@ export type TeamCreateWithoutInvitesInput = {
     meetings?: Prisma.MeetingCreateNestedManyWithoutTeamInput;
     channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileCreateNestedManyWithoutTeamInput;
 };
 export type TeamUncheckedCreateWithoutInvitesInput = {
     id?: string;
@@ -801,6 +843,7 @@ export type TeamUncheckedCreateWithoutInvitesInput = {
     meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutTeamInput;
     channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
     notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+    files?: Prisma.TeamFileUncheckedCreateNestedManyWithoutTeamInput;
 };
 export type TeamCreateOrConnectWithoutInvitesInput = {
     where: Prisma.TeamWhereUniqueInput;
@@ -826,6 +869,7 @@ export type TeamUpdateWithoutInvitesInput = {
     meetings?: Prisma.MeetingUpdateManyWithoutTeamNestedInput;
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutInvitesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -837,6 +881,72 @@ export type TeamUncheckedUpdateWithoutInvitesInput = {
     tasks?: Prisma.TaskUncheckedUpdateManyWithoutTeamNestedInput;
     meetings?: Prisma.MeetingUncheckedUpdateManyWithoutTeamNestedInput;
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
+    notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
+};
+export type TeamCreateWithoutFilesInput = {
+    id?: string;
+    name: string;
+    description?: string | null;
+    createdAt?: Date | string;
+    createdBy: Prisma.UserCreateNestedOneWithoutCreatedTeamsInput;
+    members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput;
+    tasks?: Prisma.TaskCreateNestedManyWithoutTeamInput;
+    meetings?: Prisma.MeetingCreateNestedManyWithoutTeamInput;
+    channels?: Prisma.ChannelCreateNestedManyWithoutTeamInput;
+    invites?: Prisma.InviteCreateNestedManyWithoutTeamInput;
+    notifications?: Prisma.NotificationCreateNestedManyWithoutTeamInput;
+};
+export type TeamUncheckedCreateWithoutFilesInput = {
+    id?: string;
+    name: string;
+    description?: string | null;
+    userId: string;
+    createdAt?: Date | string;
+    members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput;
+    tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTeamInput;
+    meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutTeamInput;
+    channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutTeamInput;
+    invites?: Prisma.InviteUncheckedCreateNestedManyWithoutTeamInput;
+    notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTeamInput;
+};
+export type TeamCreateOrConnectWithoutFilesInput = {
+    where: Prisma.TeamWhereUniqueInput;
+    create: Prisma.XOR<Prisma.TeamCreateWithoutFilesInput, Prisma.TeamUncheckedCreateWithoutFilesInput>;
+};
+export type TeamUpsertWithoutFilesInput = {
+    update: Prisma.XOR<Prisma.TeamUpdateWithoutFilesInput, Prisma.TeamUncheckedUpdateWithoutFilesInput>;
+    create: Prisma.XOR<Prisma.TeamCreateWithoutFilesInput, Prisma.TeamUncheckedCreateWithoutFilesInput>;
+    where?: Prisma.TeamWhereInput;
+};
+export type TeamUpdateToOneWithWhereWithoutFilesInput = {
+    where?: Prisma.TeamWhereInput;
+    data: Prisma.XOR<Prisma.TeamUpdateWithoutFilesInput, Prisma.TeamUncheckedUpdateWithoutFilesInput>;
+};
+export type TeamUpdateWithoutFilesInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedTeamsNestedInput;
+    members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput;
+    tasks?: Prisma.TaskUpdateManyWithoutTeamNestedInput;
+    meetings?: Prisma.MeetingUpdateManyWithoutTeamNestedInput;
+    channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
+    invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
+    notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+};
+export type TeamUncheckedUpdateWithoutFilesInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput;
+    tasks?: Prisma.TaskUncheckedUpdateManyWithoutTeamNestedInput;
+    meetings?: Prisma.MeetingUncheckedUpdateManyWithoutTeamNestedInput;
+    channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
+    invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamCreateManyCreatedByInput = {
@@ -856,6 +966,7 @@ export type TeamUpdateWithoutCreatedByInput = {
     channels?: Prisma.ChannelUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateWithoutCreatedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -868,6 +979,7 @@ export type TeamUncheckedUpdateWithoutCreatedByInput = {
     channels?: Prisma.ChannelUncheckedUpdateManyWithoutTeamNestedInput;
     invites?: Prisma.InviteUncheckedUpdateManyWithoutTeamNestedInput;
     notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTeamNestedInput;
+    files?: Prisma.TeamFileUncheckedUpdateManyWithoutTeamNestedInput;
 };
 export type TeamUncheckedUpdateManyWithoutCreatedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -885,6 +997,7 @@ export type TeamCountOutputType = {
     channels: number;
     invites: number;
     notifications: number;
+    files: number;
 };
 export type TeamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     members?: boolean | TeamCountOutputTypeCountMembersArgs;
@@ -893,6 +1006,7 @@ export type TeamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
     channels?: boolean | TeamCountOutputTypeCountChannelsArgs;
     invites?: boolean | TeamCountOutputTypeCountInvitesArgs;
     notifications?: boolean | TeamCountOutputTypeCountNotificationsArgs;
+    files?: boolean | TeamCountOutputTypeCountFilesArgs;
 };
 /**
  * TeamCountOutputType without action
@@ -939,6 +1053,12 @@ export type TeamCountOutputTypeCountInvitesArgs<ExtArgs extends runtime.Types.Ex
 export type TeamCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.NotificationWhereInput;
 };
+/**
+ * TeamCountOutputType without action
+ */
+export type TeamCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.TeamFileWhereInput;
+};
 export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     name?: boolean;
@@ -952,6 +1072,7 @@ export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
     channels?: boolean | Prisma.Team$channelsArgs<ExtArgs>;
     invites?: boolean | Prisma.Team$invitesArgs<ExtArgs>;
     notifications?: boolean | Prisma.Team$notificationsArgs<ExtArgs>;
+    files?: boolean | Prisma.Team$filesArgs<ExtArgs>;
     _count?: boolean | Prisma.TeamCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["team"]>;
 export type TeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -986,6 +1107,7 @@ export type TeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     channels?: boolean | Prisma.Team$channelsArgs<ExtArgs>;
     invites?: boolean | Prisma.Team$invitesArgs<ExtArgs>;
     notifications?: boolean | Prisma.Team$notificationsArgs<ExtArgs>;
+    files?: boolean | Prisma.Team$filesArgs<ExtArgs>;
     _count?: boolean | Prisma.TeamCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type TeamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1004,6 +1126,7 @@ export type $TeamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
         channels: Prisma.$ChannelPayload<ExtArgs>[];
         invites: Prisma.$InvitePayload<ExtArgs>[];
         notifications: Prisma.$NotificationPayload<ExtArgs>[];
+        files: Prisma.$TeamFilePayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
@@ -1347,6 +1470,7 @@ export interface Prisma__TeamClient<T, Null = never, ExtArgs extends runtime.Typ
     channels<T extends Prisma.Team$channelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     invites<T extends Prisma.Team$invitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     notifications<T extends Prisma.Team$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    files<T extends Prisma.Team$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Team$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1892,6 +2016,29 @@ export type Team$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
     take?: number;
     skip?: number;
     distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[];
+};
+/**
+ * Team.files
+ */
+export type Team$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TeamFile
+     */
+    select?: Prisma.TeamFileSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the TeamFile
+     */
+    omit?: Prisma.TeamFileOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.TeamFileInclude<ExtArgs> | null;
+    where?: Prisma.TeamFileWhereInput;
+    orderBy?: Prisma.TeamFileOrderByWithRelationInput | Prisma.TeamFileOrderByWithRelationInput[];
+    cursor?: Prisma.TeamFileWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.TeamFileScalarFieldEnum | Prisma.TeamFileScalarFieldEnum[];
 };
 /**
  * Team without action

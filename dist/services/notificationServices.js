@@ -50,6 +50,25 @@ export async function getNotificationsService(userId, query) {
                             title: true,
                         },
                     },
+                    message: {
+                        select: {
+                            id: true,
+                            content: true,
+                            channelId: true,
+                            channel: {
+                                select: {
+                                    name: true,
+                                    teamId: true,
+                                },
+                            },
+                            sender: {
+                                select: {
+                                    name: true,
+                                    profileImage: true,
+                                },
+                            },
+                        },
+                    },
                 },
             }),
             prisma.notification.count({ where }),

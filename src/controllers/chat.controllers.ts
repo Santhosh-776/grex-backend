@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendResponse } from "../utils/response.js";
 import { authErrors } from "../utils/ERROR_HANDLING_GUIDE.js";
+import { prisma } from "../utils/prisma.js";
 import {
     getChannelsService,
     createChannelService,
@@ -10,8 +11,9 @@ import {
     deleteMessageService,
     togglePinMessageService,
     toggleReactionService,
+    markMessagesReadService,
 } from "../services/chatServices.js";
-import { broadcastTeamEvent } from "../websocket/socket-handler.js";
+import { broadcastTeamEvent, sendUserNotificationEvent } from "../websocket/socket-handler.js";
 
 /**
  * GET /api/v1/teams/:teamId/channels
@@ -81,8 +83,17 @@ export const sendMessage = asyncHandler(async (req: Request, res: Response) => {
 
     const message = await sendMessageService(teamId, channelId, userId, content, replyToId);
 
-    // Broadcast the new message to the team
-    broadcastTeamEvent(teamId, "chat:message", message);
+    const channel = await prisma.channel.findUnique({
+        where: { id: channelId },
+    });
+    const isAiChannel = channel?.name === "AI";
+
+    // Broadcast the new message privately to the sender if AI channel, otherwise team-wide
+    if (isAiChannel) {
+        sendUserNotificationEvent(userId, "chat:message", message);
+    } else {
+        broadcastTeamEvent(teamId, "chat:message", message);
+    }
 
     sendResponse(res, 201, message, "Message sent successfully");
 });
@@ -128,4 +139,25 @@ export const toggleReaction = asyncHandler(async (req: Request, res: Response) =
 
     broadcastTeamEvent(teamId, "message:react", message);
     sendResponse(res, 200, message, "Reaction toggled successfully");
+});
+
+export const markMessagesRead = asyncHandler(async (req: Request, res: Response) => {
+    const teamId = req.params.teamId as string;
+    const channelId = req.params.channelId as string;
+    const userId = req.authUser?.id;
+
+    if (!userId) throw authErrors.unauthorized("Authentication required");
+
+    const result = await markMessagesReadService(teamId, channelId, userId);
+
+    if (result.messageIds.length > 0) {
+        // Notify senders their messages have been seen
+        broadcastTeamEvent(teamId, "message:seen", {
+            channelId,
+            userId,
+            messageIds: result.messageIds,
+        });
+    }
+
+    sendResponse(res, 200, result, "Messages marked as read");
 });

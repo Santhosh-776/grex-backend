@@ -36,6 +36,8 @@ export declare const NotificationType: {
     readonly MEETING_UPDATE: "MEETING_UPDATE";
     readonly TASK_DUE: "TASK_DUE";
     readonly TASK_ASSIGNED: "TASK_ASSIGNED";
+    readonly MENTION: "MENTION";
+    readonly NEW_MESSAGE: "NEW_MESSAGE";
 };
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
 //# sourceMappingURL=enums.d.ts.map

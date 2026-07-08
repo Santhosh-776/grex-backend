@@ -391,13 +391,15 @@ export const ModelName = {
   Channel: 'Channel',
   Message: 'Message',
   Reaction: 'Reaction',
+  MessageRead: 'MessageRead',
   Task: 'Task',
   Meeting: 'Meeting',
   MeetingParticipant: 'MeetingParticipant',
   Note: 'Note',
   Notification: 'Notification',
   Invite: 'Invite',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  TeamFile: 'TeamFile'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshToken" | "team" | "teamMember" | "channel" | "message" | "reaction" | "task" | "meeting" | "meetingParticipant" | "note" | "notification" | "invite" | "passwordResetToken"
+    modelProps: "user" | "refreshToken" | "team" | "teamMember" | "channel" | "message" | "reaction" | "messageRead" | "task" | "meeting" | "meetingParticipant" | "note" | "notification" | "invite" | "passwordResetToken" | "teamFile"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -935,6 +937,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MessageRead: {
+      payload: Prisma.$MessageReadPayload<ExtArgs>
+      fields: Prisma.MessageReadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MessageReadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MessageReadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        findFirst: {
+          args: Prisma.MessageReadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MessageReadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        findMany: {
+          args: Prisma.MessageReadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>[]
+        }
+        create: {
+          args: Prisma.MessageReadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        createMany: {
+          args: Prisma.MessageReadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MessageReadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>[]
+        }
+        delete: {
+          args: Prisma.MessageReadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        update: {
+          args: Prisma.MessageReadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        deleteMany: {
+          args: Prisma.MessageReadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MessageReadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MessageReadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>[]
+        }
+        upsert: {
+          args: Prisma.MessageReadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MessageReadPayload>
+        }
+        aggregate: {
+          args: Prisma.MessageReadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMessageRead>
+        }
+        groupBy: {
+          args: Prisma.MessageReadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MessageReadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MessageReadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MessageReadCountAggregateOutputType> | number
+        }
+      }
+    }
     Task: {
       payload: Prisma.$TaskPayload<ExtArgs>
       fields: Prisma.TaskFieldRefs
@@ -1453,6 +1529,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TeamFile: {
+      payload: Prisma.$TeamFilePayload<ExtArgs>
+      fields: Prisma.TeamFileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeamFileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeamFileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        findFirst: {
+          args: Prisma.TeamFileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeamFileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        findMany: {
+          args: Prisma.TeamFileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>[]
+        }
+        create: {
+          args: Prisma.TeamFileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        createMany: {
+          args: Prisma.TeamFileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeamFileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>[]
+        }
+        delete: {
+          args: Prisma.TeamFileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        update: {
+          args: Prisma.TeamFileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        deleteMany: {
+          args: Prisma.TeamFileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeamFileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeamFileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>[]
+        }
+        upsert: {
+          args: Prisma.TeamFileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamFilePayload>
+        }
+        aggregate: {
+          args: Prisma.TeamFileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeamFile>
+        }
+        groupBy: {
+          args: Prisma.TeamFileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeamFileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeamFileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeamFileCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1572,6 +1722,16 @@ export const ReactionScalarFieldEnum = {
 export type ReactionScalarFieldEnum = (typeof ReactionScalarFieldEnum)[keyof typeof ReactionScalarFieldEnum]
 
 
+export const MessageReadScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  userId: 'userId',
+  seenAt: 'seenAt'
+} as const
+
+export type MessageReadScalarFieldEnum = (typeof MessageReadScalarFieldEnum)[keyof typeof MessageReadScalarFieldEnum]
+
+
 export const TaskScalarFieldEnum = {
   id: 'id',
   teamId: 'teamId',
@@ -1629,7 +1789,8 @@ export const NotificationScalarFieldEnum = {
   createdAt: 'createdAt',
   taskId: 'taskId',
   teamId: 'teamId',
-  meetingId: 'meetingId'
+  meetingId: 'meetingId',
+  messageId: 'messageId'
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
@@ -1656,6 +1817,21 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const TeamFileScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  name: 'name',
+  type: 'type',
+  size: 'size',
+  url: 'url',
+  ownerId: 'ownerId',
+  uploadedAt: 'uploadedAt',
+  addedToKnowledgeBase: 'addedToKnowledgeBase'
+} as const
+
+export type TeamFileScalarFieldEnum = (typeof TeamFileScalarFieldEnum)[keyof typeof TeamFileScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1820,6 +1996,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -1922,6 +2112,7 @@ export type GlobalOmitConfig = {
   channel?: Prisma.ChannelOmit
   message?: Prisma.MessageOmit
   reaction?: Prisma.ReactionOmit
+  messageRead?: Prisma.MessageReadOmit
   task?: Prisma.TaskOmit
   meeting?: Prisma.MeetingOmit
   meetingParticipant?: Prisma.MeetingParticipantOmit
@@ -1929,6 +2120,7 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   invite?: Prisma.InviteOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
+  teamFile?: Prisma.TeamFileOmit
 }
 
 /* Types for Logging */

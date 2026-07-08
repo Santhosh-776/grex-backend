@@ -34,6 +34,7 @@ export type NotificationMinAggregateOutputType = {
   taskId: string | null
   teamId: string | null
   meetingId: string | null
+  messageId: string | null
 }
 
 export type NotificationMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type NotificationMaxAggregateOutputType = {
   taskId: string | null
   teamId: string | null
   meetingId: string | null
+  messageId: string | null
 }
 
 export type NotificationCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type NotificationCountAggregateOutputType = {
   taskId: number
   teamId: number
   meetingId: number
+  messageId: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type NotificationMinAggregateInputType = {
   taskId?: true
   teamId?: true
   meetingId?: true
+  messageId?: true
 }
 
 export type NotificationMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type NotificationMaxAggregateInputType = {
   taskId?: true
   teamId?: true
   meetingId?: true
+  messageId?: true
 }
 
 export type NotificationCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type NotificationCountAggregateInputType = {
   taskId?: true
   teamId?: true
   meetingId?: true
+  messageId?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type NotificationGroupByOutputType = {
   taskId: string | null
   teamId: string | null
   meetingId: string | null
+  messageId: string | null
   _count: NotificationCountAggregateOutputType | null
   _min: NotificationMinAggregateOutputType | null
   _max: NotificationMaxAggregateOutputType | null
@@ -214,10 +221,12 @@ export type NotificationWhereInput = {
   taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
   teamId?: Prisma.StringNullableFilter<"Notification"> | string | null
   meetingId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  messageId?: Prisma.StringNullableFilter<"Notification"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
   team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null
   meeting?: Prisma.XOR<Prisma.MeetingNullableScalarRelationFilter, Prisma.MeetingWhereInput> | null
+  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
 }
 
 export type NotificationOrderByWithRelationInput = {
@@ -230,10 +239,12 @@ export type NotificationOrderByWithRelationInput = {
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   meetingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   task?: Prisma.TaskOrderByWithRelationInput
   team?: Prisma.TeamOrderByWithRelationInput
   meeting?: Prisma.MeetingOrderByWithRelationInput
+  message?: Prisma.MessageOrderByWithRelationInput
 }
 
 export type NotificationWhereUniqueInput = Prisma.AtLeast<{
@@ -249,10 +260,12 @@ export type NotificationWhereUniqueInput = Prisma.AtLeast<{
   taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
   teamId?: Prisma.StringNullableFilter<"Notification"> | string | null
   meetingId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  messageId?: Prisma.StringNullableFilter<"Notification"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
   team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null
   meeting?: Prisma.XOR<Prisma.MeetingNullableScalarRelationFilter, Prisma.MeetingWhereInput> | null
+  message?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
 }, "id">
 
 export type NotificationOrderByWithAggregationInput = {
@@ -265,6 +278,7 @@ export type NotificationOrderByWithAggregationInput = {
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   meetingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  messageId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.NotificationCountOrderByAggregateInput
   _max?: Prisma.NotificationMaxOrderByAggregateInput
   _min?: Prisma.NotificationMinOrderByAggregateInput
@@ -283,6 +297,7 @@ export type NotificationScalarWhereWithAggregatesInput = {
   taskId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   teamId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   meetingId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
+  messageId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
 }
 
 export type NotificationCreateInput = {
@@ -295,6 +310,7 @@ export type NotificationCreateInput = {
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   team?: Prisma.TeamCreateNestedOneWithoutNotificationsInput
   meeting?: Prisma.MeetingCreateNestedOneWithoutNotificationsInput
+  message?: Prisma.MessageCreateNestedOneWithoutNotificationsInput
 }
 
 export type NotificationUncheckedCreateInput = {
@@ -307,6 +323,7 @@ export type NotificationUncheckedCreateInput = {
   taskId?: string | null
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateInput = {
@@ -319,6 +336,7 @@ export type NotificationUpdateInput = {
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   team?: Prisma.TeamUpdateOneWithoutNotificationsNestedInput
   meeting?: Prisma.MeetingUpdateOneWithoutNotificationsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutNotificationsNestedInput
 }
 
 export type NotificationUncheckedUpdateInput = {
@@ -331,6 +349,7 @@ export type NotificationUncheckedUpdateInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationCreateManyInput = {
@@ -343,6 +362,7 @@ export type NotificationCreateManyInput = {
   taskId?: string | null
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateManyMutationInput = {
@@ -363,6 +383,7 @@ export type NotificationUncheckedUpdateManyInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationListRelationFilter = {
@@ -385,6 +406,7 @@ export type NotificationCountOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type NotificationMaxOrderByAggregateInput = {
@@ -397,6 +419,7 @@ export type NotificationMaxOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type NotificationMinOrderByAggregateInput = {
@@ -409,6 +432,7 @@ export type NotificationMinOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
+  messageId?: Prisma.SortOrder
 }
 
 export type NotificationCreateNestedManyWithoutUserInput = {
@@ -492,6 +516,48 @@ export type NotificationUncheckedUpdateManyWithoutTeamNestedInput = {
   connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
   update?: Prisma.NotificationUpdateWithWhereUniqueWithoutTeamInput | Prisma.NotificationUpdateWithWhereUniqueWithoutTeamInput[]
   updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutTeamInput | Prisma.NotificationUpdateManyWithWhereWithoutTeamInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+}
+
+export type NotificationCreateNestedManyWithoutMessageInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput> | Prisma.NotificationCreateWithoutMessageInput[] | Prisma.NotificationUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutMessageInput | Prisma.NotificationCreateOrConnectWithoutMessageInput[]
+  createMany?: Prisma.NotificationCreateManyMessageInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUncheckedCreateNestedManyWithoutMessageInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput> | Prisma.NotificationCreateWithoutMessageInput[] | Prisma.NotificationUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutMessageInput | Prisma.NotificationCreateOrConnectWithoutMessageInput[]
+  createMany?: Prisma.NotificationCreateManyMessageInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUpdateManyWithoutMessageNestedInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput> | Prisma.NotificationCreateWithoutMessageInput[] | Prisma.NotificationUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutMessageInput | Prisma.NotificationCreateOrConnectWithoutMessageInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutMessageInput | Prisma.NotificationUpsertWithWhereUniqueWithoutMessageInput[]
+  createMany?: Prisma.NotificationCreateManyMessageInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutMessageInput | Prisma.NotificationUpdateWithWhereUniqueWithoutMessageInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutMessageInput | Prisma.NotificationUpdateManyWithWhereWithoutMessageInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+}
+
+export type NotificationUncheckedUpdateManyWithoutMessageNestedInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput> | Prisma.NotificationCreateWithoutMessageInput[] | Prisma.NotificationUncheckedCreateWithoutMessageInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutMessageInput | Prisma.NotificationCreateOrConnectWithoutMessageInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutMessageInput | Prisma.NotificationUpsertWithWhereUniqueWithoutMessageInput[]
+  createMany?: Prisma.NotificationCreateManyMessageInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutMessageInput | Prisma.NotificationUpdateWithWhereUniqueWithoutMessageInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutMessageInput | Prisma.NotificationUpdateManyWithWhereWithoutMessageInput[]
   deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
 }
 
@@ -592,6 +658,7 @@ export type NotificationCreateWithoutUserInput = {
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   team?: Prisma.TeamCreateNestedOneWithoutNotificationsInput
   meeting?: Prisma.MeetingCreateNestedOneWithoutNotificationsInput
+  message?: Prisma.MessageCreateNestedOneWithoutNotificationsInput
 }
 
 export type NotificationUncheckedCreateWithoutUserInput = {
@@ -603,6 +670,7 @@ export type NotificationUncheckedCreateWithoutUserInput = {
   taskId?: string | null
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationCreateOrConnectWithoutUserInput = {
@@ -644,6 +712,7 @@ export type NotificationScalarWhereInput = {
   taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
   teamId?: Prisma.StringNullableFilter<"Notification"> | string | null
   meetingId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  messageId?: Prisma.StringNullableFilter<"Notification"> | string | null
 }
 
 export type NotificationCreateWithoutTeamInput = {
@@ -655,6 +724,7 @@ export type NotificationCreateWithoutTeamInput = {
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   meeting?: Prisma.MeetingCreateNestedOneWithoutNotificationsInput
+  message?: Prisma.MessageCreateNestedOneWithoutNotificationsInput
 }
 
 export type NotificationUncheckedCreateWithoutTeamInput = {
@@ -666,6 +736,7 @@ export type NotificationUncheckedCreateWithoutTeamInput = {
   createdAt?: Date | string
   taskId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationCreateOrConnectWithoutTeamInput = {
@@ -694,6 +765,56 @@ export type NotificationUpdateManyWithWhereWithoutTeamInput = {
   data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutTeamInput>
 }
 
+export type NotificationCreateWithoutMessageInput = {
+  id?: string
+  type: $Enums.NotificationType
+  content: string
+  isRead?: boolean
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutNotificationsInput
+  task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
+  team?: Prisma.TeamCreateNestedOneWithoutNotificationsInput
+  meeting?: Prisma.MeetingCreateNestedOneWithoutNotificationsInput
+}
+
+export type NotificationUncheckedCreateWithoutMessageInput = {
+  id?: string
+  userId: string
+  type: $Enums.NotificationType
+  content: string
+  isRead?: boolean
+  createdAt?: Date | string
+  taskId?: string | null
+  teamId?: string | null
+  meetingId?: string | null
+}
+
+export type NotificationCreateOrConnectWithoutMessageInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  create: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput>
+}
+
+export type NotificationCreateManyMessageInputEnvelope = {
+  data: Prisma.NotificationCreateManyMessageInput | Prisma.NotificationCreateManyMessageInput[]
+  skipDuplicates?: boolean
+}
+
+export type NotificationUpsertWithWhereUniqueWithoutMessageInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  update: Prisma.XOR<Prisma.NotificationUpdateWithoutMessageInput, Prisma.NotificationUncheckedUpdateWithoutMessageInput>
+  create: Prisma.XOR<Prisma.NotificationCreateWithoutMessageInput, Prisma.NotificationUncheckedCreateWithoutMessageInput>
+}
+
+export type NotificationUpdateWithWhereUniqueWithoutMessageInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  data: Prisma.XOR<Prisma.NotificationUpdateWithoutMessageInput, Prisma.NotificationUncheckedUpdateWithoutMessageInput>
+}
+
+export type NotificationUpdateManyWithWhereWithoutMessageInput = {
+  where: Prisma.NotificationScalarWhereInput
+  data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutMessageInput>
+}
+
 export type NotificationCreateWithoutTaskInput = {
   id?: string
   type: $Enums.NotificationType
@@ -703,6 +824,7 @@ export type NotificationCreateWithoutTaskInput = {
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   team?: Prisma.TeamCreateNestedOneWithoutNotificationsInput
   meeting?: Prisma.MeetingCreateNestedOneWithoutNotificationsInput
+  message?: Prisma.MessageCreateNestedOneWithoutNotificationsInput
 }
 
 export type NotificationUncheckedCreateWithoutTaskInput = {
@@ -714,6 +836,7 @@ export type NotificationUncheckedCreateWithoutTaskInput = {
   createdAt?: Date | string
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationCreateOrConnectWithoutTaskInput = {
@@ -751,6 +874,7 @@ export type NotificationCreateWithoutMeetingInput = {
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   team?: Prisma.TeamCreateNestedOneWithoutNotificationsInput
+  message?: Prisma.MessageCreateNestedOneWithoutNotificationsInput
 }
 
 export type NotificationUncheckedCreateWithoutMeetingInput = {
@@ -762,6 +886,7 @@ export type NotificationUncheckedCreateWithoutMeetingInput = {
   createdAt?: Date | string
   taskId?: string | null
   teamId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationCreateOrConnectWithoutMeetingInput = {
@@ -799,6 +924,7 @@ export type NotificationCreateManyUserInput = {
   taskId?: string | null
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateWithoutUserInput = {
@@ -810,6 +936,7 @@ export type NotificationUpdateWithoutUserInput = {
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   team?: Prisma.TeamUpdateOneWithoutNotificationsNestedInput
   meeting?: Prisma.MeetingUpdateOneWithoutNotificationsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutNotificationsNestedInput
 }
 
 export type NotificationUncheckedUpdateWithoutUserInput = {
@@ -821,6 +948,7 @@ export type NotificationUncheckedUpdateWithoutUserInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationUncheckedUpdateManyWithoutUserInput = {
@@ -832,6 +960,7 @@ export type NotificationUncheckedUpdateManyWithoutUserInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationCreateManyTeamInput = {
@@ -843,6 +972,7 @@ export type NotificationCreateManyTeamInput = {
   createdAt?: Date | string
   taskId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateWithoutTeamInput = {
@@ -854,6 +984,7 @@ export type NotificationUpdateWithoutTeamInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   meeting?: Prisma.MeetingUpdateOneWithoutNotificationsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutNotificationsNestedInput
 }
 
 export type NotificationUncheckedUpdateWithoutTeamInput = {
@@ -865,6 +996,7 @@ export type NotificationUncheckedUpdateWithoutTeamInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationUncheckedUpdateManyWithoutTeamInput = {
@@ -875,6 +1007,55 @@ export type NotificationUncheckedUpdateManyWithoutTeamInput = {
   isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type NotificationCreateManyMessageInput = {
+  id?: string
+  userId: string
+  type: $Enums.NotificationType
+  content: string
+  isRead?: boolean
+  createdAt?: Date | string
+  taskId?: string | null
+  teamId?: string | null
+  meetingId?: string | null
+}
+
+export type NotificationUpdateWithoutMessageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
+  task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutNotificationsNestedInput
+  meeting?: Prisma.MeetingUpdateOneWithoutNotificationsNestedInput
+}
+
+export type NotificationUncheckedUpdateWithoutMessageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type NotificationUncheckedUpdateManyWithoutMessageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -887,6 +1068,7 @@ export type NotificationCreateManyTaskInput = {
   createdAt?: Date | string
   teamId?: string | null
   meetingId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateWithoutTaskInput = {
@@ -898,6 +1080,7 @@ export type NotificationUpdateWithoutTaskInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   team?: Prisma.TeamUpdateOneWithoutNotificationsNestedInput
   meeting?: Prisma.MeetingUpdateOneWithoutNotificationsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutNotificationsNestedInput
 }
 
 export type NotificationUncheckedUpdateWithoutTaskInput = {
@@ -909,6 +1092,7 @@ export type NotificationUncheckedUpdateWithoutTaskInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationUncheckedUpdateManyWithoutTaskInput = {
@@ -920,6 +1104,7 @@ export type NotificationUncheckedUpdateManyWithoutTaskInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationCreateManyMeetingInput = {
@@ -931,6 +1116,7 @@ export type NotificationCreateManyMeetingInput = {
   createdAt?: Date | string
   taskId?: string | null
   teamId?: string | null
+  messageId?: string | null
 }
 
 export type NotificationUpdateWithoutMeetingInput = {
@@ -942,6 +1128,7 @@ export type NotificationUpdateWithoutMeetingInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   team?: Prisma.TeamUpdateOneWithoutNotificationsNestedInput
+  message?: Prisma.MessageUpdateOneWithoutNotificationsNestedInput
 }
 
 export type NotificationUncheckedUpdateWithoutMeetingInput = {
@@ -953,6 +1140,7 @@ export type NotificationUncheckedUpdateWithoutMeetingInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type NotificationUncheckedUpdateManyWithoutMeetingInput = {
@@ -964,6 +1152,7 @@ export type NotificationUncheckedUpdateManyWithoutMeetingInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -978,10 +1167,12 @@ export type NotificationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   taskId?: boolean
   teamId?: boolean
   meetingId?: boolean
+  messageId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }, ExtArgs["result"]["notification"]>
 
 export type NotificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -994,10 +1185,12 @@ export type NotificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   taskId?: boolean
   teamId?: boolean
   meetingId?: boolean
+  messageId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }, ExtArgs["result"]["notification"]>
 
 export type NotificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1010,10 +1203,12 @@ export type NotificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   taskId?: boolean
   teamId?: boolean
   meetingId?: boolean
+  messageId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }, ExtArgs["result"]["notification"]>
 
 export type NotificationSelectScalar = {
@@ -1026,26 +1221,30 @@ export type NotificationSelectScalar = {
   taskId?: boolean
   teamId?: boolean
   meetingId?: boolean
+  messageId?: boolean
 }
 
-export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "content" | "isRead" | "createdAt" | "taskId" | "teamId" | "meetingId", ExtArgs["result"]["notification"]>
+export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "type" | "content" | "isRead" | "createdAt" | "taskId" | "teamId" | "meetingId" | "messageId", ExtArgs["result"]["notification"]>
 export type NotificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }
 export type NotificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }
 export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   team?: boolean | Prisma.Notification$teamArgs<ExtArgs>
   meeting?: boolean | Prisma.Notification$meetingArgs<ExtArgs>
+  message?: boolean | Prisma.Notification$messageArgs<ExtArgs>
 }
 
 export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1055,6 +1254,7 @@ export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     task: Prisma.$TaskPayload<ExtArgs> | null
     team: Prisma.$TeamPayload<ExtArgs> | null
     meeting: Prisma.$MeetingPayload<ExtArgs> | null
+    message: Prisma.$MessagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1066,6 +1266,7 @@ export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     taskId: string | null
     teamId: string | null
     meetingId: string | null
+    messageId: string | null
   }, ExtArgs["result"]["notification"]>
   composites: {}
 }
@@ -1464,6 +1665,7 @@ export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends run
   task<T extends Prisma.Notification$taskArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$taskArgs<ExtArgs>>): Prisma.Prisma__TaskClient<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   team<T extends Prisma.Notification$teamArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$teamArgs<ExtArgs>>): Prisma.Prisma__TeamClient<runtime.Types.Result.GetResult<Prisma.$TeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   meeting<T extends Prisma.Notification$meetingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$meetingArgs<ExtArgs>>): Prisma.Prisma__MeetingClient<runtime.Types.Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  message<T extends Prisma.Notification$messageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$messageArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1502,6 +1704,7 @@ export interface NotificationFieldRefs {
   readonly taskId: Prisma.FieldRef<"Notification", 'String'>
   readonly teamId: Prisma.FieldRef<"Notification", 'String'>
   readonly meetingId: Prisma.FieldRef<"Notification", 'String'>
+  readonly messageId: Prisma.FieldRef<"Notification", 'String'>
 }
     
 
@@ -1952,6 +2155,25 @@ export type Notification$meetingArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.MeetingInclude<ExtArgs> | null
   where?: Prisma.MeetingWhereInput
+}
+
+/**
+ * Notification.message
+ */
+export type Notification$messageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Message
+   */
+  select?: Prisma.MessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Message
+   */
+  omit?: Prisma.MessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageInclude<ExtArgs> | null
+  where?: Prisma.MessageWhereInput
 }
 
 /**

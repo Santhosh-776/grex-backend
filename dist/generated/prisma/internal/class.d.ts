@@ -178,6 +178,28 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
+     * `prisma.reaction`: Exposes CRUD operations for the **Reaction** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Reactions
+      * const reactions = await prisma.reaction.findMany()
+      * ```
+      */
+    get reaction(): Prisma.ReactionDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.messageRead`: Exposes CRUD operations for the **MessageRead** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more MessageReads
+      * const messageReads = await prisma.messageRead.findMany()
+      * ```
+      */
+    get messageRead(): Prisma.MessageReadDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
      * `prisma.task`: Exposes CRUD operations for the **Task** model.
       * Example usage:
       * ```ts
@@ -252,6 +274,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
       * ```
       */
     get passwordResetToken(): Prisma.PasswordResetTokenDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.teamFile`: Exposes CRUD operations for the **TeamFile** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more TeamFiles
+      * const teamFiles = await prisma.teamFile.findMany()
+      * ```
+      */
+    get teamFile(): Prisma.TeamFileDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
 }

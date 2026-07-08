@@ -198,7 +198,7 @@ export type ReactionOrderByWithRelationInput = {
 
 export type ReactionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  messageId_userId_emoji?: Prisma.ReactionMessageIdUserIdEmojiCompoundUniqueInput
+  messageId_userId?: Prisma.ReactionMessageIdUserIdCompoundUniqueInput
   AND?: Prisma.ReactionWhereInput | Prisma.ReactionWhereInput[]
   OR?: Prisma.ReactionWhereInput[]
   NOT?: Prisma.ReactionWhereInput | Prisma.ReactionWhereInput[]
@@ -208,7 +208,7 @@ export type ReactionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Reaction"> | Date | string
   message?: Prisma.XOR<Prisma.MessageScalarRelationFilter, Prisma.MessageWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "messageId_userId_emoji">
+}, "id" | "messageId_userId">
 
 export type ReactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -296,10 +296,9 @@ export type ReactionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ReactionMessageIdUserIdEmojiCompoundUniqueInput = {
+export type ReactionMessageIdUserIdCompoundUniqueInput = {
   messageId: string
   userId: string
-  emoji: string
 }
 
 export type ReactionCountOrderByAggregateInput = {

@@ -33,6 +33,16 @@ export type Channel = Prisma.ChannelModel;
  */
 export type Message = Prisma.MessageModel;
 /**
+ * Model Reaction
+ *
+ */
+export type Reaction = Prisma.ReactionModel;
+/**
+ * Model MessageRead
+ *
+ */
+export type MessageRead = Prisma.MessageReadModel;
+/**
  * Model Task
  *
  */
@@ -67,4 +77,9 @@ export type Invite = Prisma.InviteModel;
  *
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel;
+/**
+ * Model TeamFile
+ *
+ */
+export type TeamFile = Prisma.TeamFileModel;
 //# sourceMappingURL=browser.d.ts.map

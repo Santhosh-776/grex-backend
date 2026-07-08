@@ -43,4 +43,8 @@ export declare function broadcastToMeeting(io: SocketIOServer, meetingId: string
  * Send notification to specific user
  */
 export declare function sendNotification(io: SocketIOServer, userId: string, eventName: string, data: any): void;
+/**
+ * Send notification to specific user without passing io instance
+ */
+export declare function sendUserNotificationEvent(userId: string, eventName: string, data: any): void;
 //# sourceMappingURL=socket-handler.d.ts.map

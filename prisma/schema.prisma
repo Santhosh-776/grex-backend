@@ -23,9 +23,11 @@ model User {
   notifications Notification[]
   messages      Message[]
   reactions     Reaction[]
+  messageReads  MessageRead[]
   meetings      Meeting[]            @relation("CreatedBy")
   attendances   MeetingParticipant[]
   refreshTokens RefreshToken[]
+  files         TeamFile[]
 }
 
 model RefreshToken {
@@ -54,6 +56,7 @@ model Team {
   channels      Channel[]
   invites       Invite[]
   notifications Notification[]
+  files         TeamFile[]
 }
 
 model TeamMember {
@@ -89,11 +92,13 @@ model Message {
   replyToId    String?
   createdAt    DateTime @default(now())
 
-  channel      Channel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
-  sender       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
-  replyTo      Message?  @relation("MessageReplies", fields: [replyToId], references: [id])
-  replies      Message[] @relation("MessageReplies")
+  channel      Channel      @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  sender       User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  replyTo      Message?     @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies      Message[]    @relation("MessageReplies")
   reactions    Reaction[]
+  reads        MessageRead[]
+  notifications Notification[]
 
   @@index([channelId, createdAt]) // Performance optimization
 }
@@ -108,7 +113,19 @@ model Reaction {
   message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([messageId, userId, emoji])
+  @@unique([messageId, userId])
+}
+
+model MessageRead {
+  id        String   @id @default(uuid())
+  messageId String
+  userId    String
+  seenAt    DateTime @default(now())
+
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
 }
 
 // --- TASKS & MEETINGS MODULE ---
@@ -183,6 +200,8 @@ model Notification {
   teamId    String?
   meeting   Meeting? @relation(fields: [meetingId], references: [id])
   meetingId String?
+  message   Message? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  messageId String?
 }
 
 // --- ENUMS ---
@@ -224,6 +243,8 @@ enum NotificationType {
   MEETING_UPDATE
   TASK_DUE
   TASK_ASSIGNED
+  MENTION
+  NEW_MESSAGE
 }
 
 model Invite {
@@ -244,4 +265,19 @@ model PasswordResetToken {
   createdAt DateTime @default(now())
 
   @@index([email, code])
+}
+
+model TeamFile {
+  id                   String   @id @default(uuid())
+  teamId               String
+  name                 String
+  type                 String
+  size                 Int
+  url                  String
+  ownerId              String
+  uploadedAt           DateTime @default(now())
+  addedToKnowledgeBase Boolean  @default(false)
+
+  team  Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 }

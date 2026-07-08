@@ -14,6 +14,19 @@ import type { ListNotificationsQuery, MarkAsReadInput, BulkDeleteInput, ClearRea
  */
 export declare function getNotificationsService(userId: string, query: ListNotificationsQuery): Promise<{
     data: ({
+        message: {
+            id: string;
+            sender: {
+                name: string;
+                profileImage: string | null;
+            } | null;
+            channel: {
+                name: string;
+                teamId: string;
+            };
+            channelId: string;
+            content: string;
+        } | null;
         meeting: {
             id: string;
             title: string;
@@ -26,6 +39,7 @@ export declare function getNotificationsService(userId: string, query: ListNotif
         id: string;
         createdAt: Date;
         userId: string;
+        messageId: string | null;
         type: import("../generated/prisma/enums.js").NotificationType;
         teamId: string | null;
         meetingId: string | null;
@@ -78,6 +92,7 @@ export declare function getNotificationService(notificationId: string, userId: s
     id: string;
     createdAt: Date;
     userId: string;
+    messageId: string | null;
     type: import("../generated/prisma/enums.js").NotificationType;
     teamId: string | null;
     meetingId: string | null;

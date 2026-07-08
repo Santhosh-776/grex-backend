@@ -46,12 +46,19 @@ import {
     deleteMessage,
     togglePinMessage,
     toggleReaction,
+    markMessagesRead,
 } from "../../controllers/chat.controllers.js";
 import {
     createChannelSchema,
     sendMessageSchema,
     toggleReactionSchema,
 } from "../../validators/chat.validator.js";
+import {
+    getFiles,
+    uploadFile,
+    deleteFile,
+    toggleKnowledgeBase,
+} from "../../controllers/file.controllers.js";
 
 const teamRouter = Router();
 
@@ -109,8 +116,15 @@ teamRouter.get("/:teamId/channels", getChannels);
 teamRouter.post("/:teamId/channels", validateRequest(createChannelSchema), createChannel);
 teamRouter.get("/:teamId/channels/:channelId/messages", getMessages);
 teamRouter.post("/:teamId/channels/:channelId/messages", validateRequest(sendMessageSchema), sendMessage);
+teamRouter.post("/:teamId/channels/:channelId/messages/read", markMessagesRead);
 teamRouter.delete("/:teamId/channels/:channelId/messages/:messageId", deleteMessage);
 teamRouter.patch("/:teamId/channels/:channelId/messages/:messageId/pin", togglePinMessage);
 teamRouter.post("/:teamId/channels/:channelId/messages/:messageId/reactions", validateRequest(toggleReactionSchema), toggleReaction);
+
+// Files
+teamRouter.get("/:teamId/files", getFiles);
+teamRouter.post("/:teamId/files", uploadFile);
+teamRouter.delete("/:teamId/files/:fileId", deleteFile);
+teamRouter.patch("/:teamId/files/:fileId/knowledge-base", toggleKnowledgeBase);
 
 export default teamRouter;

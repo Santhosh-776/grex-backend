@@ -341,3 +341,21 @@ export function sendNotification(
         userId,
     });
 }
+
+/**
+ * Send notification to specific user without passing io instance
+ */
+export function sendUserNotificationEvent(
+    userId: string,
+    eventName: string,
+    data: any,
+): void {
+    if (ioInstance) {
+        ioInstance.to(ROOM_NAMES.PERSONAL(userId)).emit(eventName, data);
+        logger.info({
+            msg: "Notification sent (helper)",
+            event: eventName,
+            userId,
+        });
+    }
+}

@@ -39,6 +39,8 @@ export const NotificationType = {
     MEETING_REMINDER: 'MEETING_REMINDER',
     MEETING_UPDATE: 'MEETING_UPDATE',
     TASK_DUE: 'TASK_DUE',
-    TASK_ASSIGNED: 'TASK_ASSIGNED'
+    TASK_ASSIGNED: 'TASK_ASSIGNED',
+    MENTION: 'MENTION',
+    NEW_MESSAGE: 'NEW_MESSAGE'
 };
 //# sourceMappingURL=enums.js.map

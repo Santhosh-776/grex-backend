@@ -211,6 +211,8 @@ export type MessageWhereInput = {
   replyTo?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
   replies?: Prisma.MessageListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
+  reads?: Prisma.MessageReadListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type MessageOrderByWithRelationInput = {
@@ -227,6 +229,8 @@ export type MessageOrderByWithRelationInput = {
   replyTo?: Prisma.MessageOrderByWithRelationInput
   replies?: Prisma.MessageOrderByRelationAggregateInput
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
+  reads?: Prisma.MessageReadOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type MessageWhereUniqueInput = Prisma.AtLeast<{
@@ -246,6 +250,8 @@ export type MessageWhereUniqueInput = Prisma.AtLeast<{
   replyTo?: Prisma.XOR<Prisma.MessageNullableScalarRelationFilter, Prisma.MessageWhereInput> | null
   replies?: Prisma.MessageListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
+  reads?: Prisma.MessageReadListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id">
 
 export type MessageOrderByWithAggregationInput = {
@@ -287,6 +293,8 @@ export type MessageCreateInput = {
   replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
   replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateInput = {
@@ -300,6 +308,8 @@ export type MessageUncheckedCreateInput = {
   createdAt?: Date | string
   replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUpdateInput = {
@@ -313,6 +323,8 @@ export type MessageUpdateInput = {
   replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
   replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateInput = {
@@ -326,6 +338,8 @@ export type MessageUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateManyInput = {
@@ -571,6 +585,36 @@ export type MessageUpdateOneRequiredWithoutReactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutReactionsInput, Prisma.MessageUpdateWithoutReactionsInput>, Prisma.MessageUncheckedUpdateWithoutReactionsInput>
 }
 
+export type MessageCreateNestedOneWithoutReadsInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutReadsInput, Prisma.MessageUncheckedCreateWithoutReadsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutReadsInput
+  connect?: Prisma.MessageWhereUniqueInput
+}
+
+export type MessageUpdateOneRequiredWithoutReadsNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutReadsInput, Prisma.MessageUncheckedCreateWithoutReadsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutReadsInput
+  upsert?: Prisma.MessageUpsertWithoutReadsInput
+  connect?: Prisma.MessageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutReadsInput, Prisma.MessageUpdateWithoutReadsInput>, Prisma.MessageUncheckedUpdateWithoutReadsInput>
+}
+
+export type MessageCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutNotificationsInput, Prisma.MessageUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.MessageWhereUniqueInput
+}
+
+export type MessageUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.MessageCreateWithoutNotificationsInput, Prisma.MessageUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.MessageCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.MessageUpsertWithoutNotificationsInput
+  disconnect?: Prisma.MessageWhereInput | boolean
+  delete?: Prisma.MessageWhereInput | boolean
+  connect?: Prisma.MessageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MessageUpdateToOneWithWhereWithoutNotificationsInput, Prisma.MessageUpdateWithoutNotificationsInput>, Prisma.MessageUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type MessageCreateWithoutSenderInput = {
   id?: string
   content: string
@@ -581,6 +625,8 @@ export type MessageCreateWithoutSenderInput = {
   replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
   replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutSenderInput = {
@@ -593,6 +639,8 @@ export type MessageUncheckedCreateWithoutSenderInput = {
   createdAt?: Date | string
   replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutSenderInput = {
@@ -645,6 +693,8 @@ export type MessageCreateWithoutChannelInput = {
   replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
   replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutChannelInput = {
@@ -657,6 +707,8 @@ export type MessageUncheckedCreateWithoutChannelInput = {
   createdAt?: Date | string
   replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutChannelInput = {
@@ -695,6 +747,8 @@ export type MessageCreateWithoutRepliesInput = {
   sender?: Prisma.UserCreateNestedOneWithoutMessagesInput
   replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutRepliesInput = {
@@ -707,6 +761,8 @@ export type MessageUncheckedCreateWithoutRepliesInput = {
   replyToId?: string | null
   createdAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutRepliesInput = {
@@ -724,6 +780,8 @@ export type MessageCreateWithoutReplyToInput = {
   sender?: Prisma.UserCreateNestedOneWithoutMessagesInput
   replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutReplyToInput = {
@@ -736,6 +794,8 @@ export type MessageUncheckedCreateWithoutReplyToInput = {
   createdAt?: Date | string
   replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutReplyToInput = {
@@ -769,6 +829,8 @@ export type MessageUpdateWithoutRepliesInput = {
   sender?: Prisma.UserUpdateOneWithoutMessagesNestedInput
   replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutRepliesInput = {
@@ -781,6 +843,8 @@ export type MessageUncheckedUpdateWithoutRepliesInput = {
   replyToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUpsertWithWhereUniqueWithoutReplyToInput = {
@@ -809,6 +873,8 @@ export type MessageCreateWithoutReactionsInput = {
   sender?: Prisma.UserCreateNestedOneWithoutMessagesInput
   replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
   replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
 }
 
 export type MessageUncheckedCreateWithoutReactionsInput = {
@@ -821,6 +887,8 @@ export type MessageUncheckedCreateWithoutReactionsInput = {
   replyToId?: string | null
   createdAt?: Date | string
   replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
 }
 
 export type MessageCreateOrConnectWithoutReactionsInput = {
@@ -849,6 +917,8 @@ export type MessageUpdateWithoutReactionsInput = {
   sender?: Prisma.UserUpdateOneWithoutMessagesNestedInput
   replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
   replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutReactionsInput = {
@@ -861,6 +931,152 @@ export type MessageUncheckedUpdateWithoutReactionsInput = {
   replyToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageCreateWithoutReadsInput = {
+  id?: string
+  content: string
+  isAiResponse?: boolean
+  isPinned?: boolean
+  createdAt?: Date | string
+  channel: Prisma.ChannelCreateNestedOneWithoutMessagesInput
+  sender?: Prisma.UserCreateNestedOneWithoutMessagesInput
+  replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
+  replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutMessageInput
+}
+
+export type MessageUncheckedCreateWithoutReadsInput = {
+  id?: string
+  channelId: string
+  userId?: string | null
+  content: string
+  isAiResponse?: boolean
+  isPinned?: boolean
+  replyToId?: string | null
+  createdAt?: Date | string
+  replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutMessageInput
+}
+
+export type MessageCreateOrConnectWithoutReadsInput = {
+  where: Prisma.MessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageCreateWithoutReadsInput, Prisma.MessageUncheckedCreateWithoutReadsInput>
+}
+
+export type MessageUpsertWithoutReadsInput = {
+  update: Prisma.XOR<Prisma.MessageUpdateWithoutReadsInput, Prisma.MessageUncheckedUpdateWithoutReadsInput>
+  create: Prisma.XOR<Prisma.MessageCreateWithoutReadsInput, Prisma.MessageUncheckedCreateWithoutReadsInput>
+  where?: Prisma.MessageWhereInput
+}
+
+export type MessageUpdateToOneWithWhereWithoutReadsInput = {
+  where?: Prisma.MessageWhereInput
+  data: Prisma.XOR<Prisma.MessageUpdateWithoutReadsInput, Prisma.MessageUncheckedUpdateWithoutReadsInput>
+}
+
+export type MessageUpdateWithoutReadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isAiResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneRequiredWithoutMessagesNestedInput
+  sender?: Prisma.UserUpdateOneWithoutMessagesNestedInput
+  replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
+  replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageUncheckedUpdateWithoutReadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isAiResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  replyToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageCreateWithoutNotificationsInput = {
+  id?: string
+  content: string
+  isAiResponse?: boolean
+  isPinned?: boolean
+  createdAt?: Date | string
+  channel: Prisma.ChannelCreateNestedOneWithoutMessagesInput
+  sender?: Prisma.UserCreateNestedOneWithoutMessagesInput
+  replyTo?: Prisma.MessageCreateNestedOneWithoutRepliesInput
+  replies?: Prisma.MessageCreateNestedManyWithoutReplyToInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadCreateNestedManyWithoutMessageInput
+}
+
+export type MessageUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  channelId: string
+  userId?: string | null
+  content: string
+  isAiResponse?: boolean
+  isPinned?: boolean
+  replyToId?: string | null
+  createdAt?: Date | string
+  replies?: Prisma.MessageUncheckedCreateNestedManyWithoutReplyToInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutMessageInput
+  reads?: Prisma.MessageReadUncheckedCreateNestedManyWithoutMessageInput
+}
+
+export type MessageCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.MessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.MessageCreateWithoutNotificationsInput, Prisma.MessageUncheckedCreateWithoutNotificationsInput>
+}
+
+export type MessageUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.MessageUpdateWithoutNotificationsInput, Prisma.MessageUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.MessageCreateWithoutNotificationsInput, Prisma.MessageUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.MessageWhereInput
+}
+
+export type MessageUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.MessageWhereInput
+  data: Prisma.XOR<Prisma.MessageUpdateWithoutNotificationsInput, Prisma.MessageUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type MessageUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isAiResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneRequiredWithoutMessagesNestedInput
+  sender?: Prisma.UserUpdateOneWithoutMessagesNestedInput
+  replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
+  replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+}
+
+export type MessageUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  isAiResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  replyToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageCreateManySenderInput = {
@@ -883,6 +1099,8 @@ export type MessageUpdateWithoutSenderInput = {
   replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
   replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutSenderInput = {
@@ -895,6 +1113,8 @@ export type MessageUncheckedUpdateWithoutSenderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutSenderInput = {
@@ -927,6 +1147,8 @@ export type MessageUpdateWithoutChannelInput = {
   replyTo?: Prisma.MessageUpdateOneWithoutRepliesNestedInput
   replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutChannelInput = {
@@ -939,6 +1161,8 @@ export type MessageUncheckedUpdateWithoutChannelInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutChannelInput = {
@@ -971,6 +1195,8 @@ export type MessageUpdateWithoutReplyToInput = {
   sender?: Prisma.UserUpdateOneWithoutMessagesNestedInput
   replies?: Prisma.MessageUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutReplyToInput = {
@@ -983,6 +1209,8 @@ export type MessageUncheckedUpdateWithoutReplyToInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replies?: Prisma.MessageUncheckedUpdateManyWithoutReplyToNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutMessageNestedInput
+  reads?: Prisma.MessageReadUncheckedUpdateManyWithoutMessageNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutMessageNestedInput
 }
 
 export type MessageUncheckedUpdateManyWithoutReplyToInput = {
@@ -1003,11 +1231,15 @@ export type MessageUncheckedUpdateManyWithoutReplyToInput = {
 export type MessageCountOutputType = {
   replies: number
   reactions: number
+  reads: number
+  notifications: number
 }
 
 export type MessageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   replies?: boolean | MessageCountOutputTypeCountRepliesArgs
   reactions?: boolean | MessageCountOutputTypeCountReactionsArgs
+  reads?: boolean | MessageCountOutputTypeCountReadsArgs
+  notifications?: boolean | MessageCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -1034,6 +1266,20 @@ export type MessageCountOutputTypeCountReactionsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.ReactionWhereInput
 }
 
+/**
+ * MessageCountOutputType without action
+ */
+export type MessageCountOutputTypeCountReadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MessageReadWhereInput
+}
+
+/**
+ * MessageCountOutputType without action
+ */
+export type MessageCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
 
 export type MessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1049,6 +1295,8 @@ export type MessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   replyTo?: boolean | Prisma.Message$replyToArgs<ExtArgs>
   replies?: boolean | Prisma.Message$repliesArgs<ExtArgs>
   reactions?: boolean | Prisma.Message$reactionsArgs<ExtArgs>
+  reads?: boolean | Prisma.Message$readsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Message$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["message"]>
 
@@ -1098,6 +1346,8 @@ export type MessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   replyTo?: boolean | Prisma.Message$replyToArgs<ExtArgs>
   replies?: boolean | Prisma.Message$repliesArgs<ExtArgs>
   reactions?: boolean | Prisma.Message$reactionsArgs<ExtArgs>
+  reads?: boolean | Prisma.Message$readsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Message$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.MessageCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MessageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1119,6 +1369,8 @@ export type $MessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     replyTo: Prisma.$MessagePayload<ExtArgs> | null
     replies: Prisma.$MessagePayload<ExtArgs>[]
     reactions: Prisma.$ReactionPayload<ExtArgs>[]
+    reads: Prisma.$MessageReadPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1528,6 +1780,8 @@ export interface Prisma__MessageClient<T, Null = never, ExtArgs extends runtime.
   replyTo<T extends Prisma.Message$replyToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$replyToArgs<ExtArgs>>): Prisma.Prisma__MessageClient<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   replies<T extends Prisma.Message$repliesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$repliesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reactions<T extends Prisma.Message$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reads<T extends Prisma.Message$readsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$readsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessageReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Message$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Message$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2044,6 +2298,54 @@ export type Message$reactionsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ReactionScalarFieldEnum | Prisma.ReactionScalarFieldEnum[]
+}
+
+/**
+ * Message.reads
+ */
+export type Message$readsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MessageRead
+   */
+  select?: Prisma.MessageReadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MessageRead
+   */
+  omit?: Prisma.MessageReadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MessageReadInclude<ExtArgs> | null
+  where?: Prisma.MessageReadWhereInput
+  orderBy?: Prisma.MessageReadOrderByWithRelationInput | Prisma.MessageReadOrderByWithRelationInput[]
+  cursor?: Prisma.MessageReadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MessageReadScalarFieldEnum | Prisma.MessageReadScalarFieldEnum[]
+}
+
+/**
+ * Message.notifications
+ */
+export type Message$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**
